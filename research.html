@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="research.css">
+    <title> مرکز پژوهشی   | مرکز آموزش علمی کاربردی شهدای مهندسی نزاجا_بروجرد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .footer-button {
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 11px 12px;
+            background: linear-gradient(135deg, #1A3A6F 0%, #3A6EA5 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            z-index: 1;
+        }
+        
+        .footer-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 114, 255, 0.4);
+            color: #fff;
+        }
+        
+        .footer-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1A3A6F 0%, #4facfe71 100%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+        
+        .footer-button:hover::before {
+            opacity: 1;
+        }
+        
+        .footer-button i {
+            margin-left: 10px;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .footer-button:hover i {
+            transform: translateX(5px) rotate(360deg);
+        }
+        
+        .footer-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+        
+        .developer-name {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 30px rgba(0, 114, 255, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+        }
+        
+        .footer-button {
+            animation: pulse 3s infinite ease-in-out;
+        }
+</style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="img/logo-test-2.png" alt="لوگو سیستم" class="logo-img">
+                <div class="logo-text">
+                    <h1 style="font-family: parastoo;"> مرکز آموزش علمی کاربردی شهدای مهندسی نزاجا_بروجرد</h1>
+                    <p>مرکز علمی کاربردی بروجرد</p>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" style="margin-right: 250px;">
+    <ul class="nav-list">
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-home" style="font-size: 20px; padding-left: 5px;"></i> صفحه اصلی
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-info-circle" style="font-size: 20px; padding-left: 5px;"></i> درباره مرکز
+            </a>
+            <ul class="submenu">
+                <li><a href="aboutus.html"><i class="fas fa-history"></i> تاریخچه و معرفی</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-bullseye"></i> اهداف و ماموریت‌ها</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-file-alt"></i> اساسنامه و مقررات</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-phone"></i> تماس با ما</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-graduation-cap" style="font-size: 20px; padding-left: 5px;"></i> رشته‌های تحصیلی
+            </a>
+            <ul class="submenu">
+                <li><a href="#"><i class="fas fa-laptop-code"></i> مهندسی فناوری اطلاعات</a></li>
+                <li><a href="#"><i class="fas fa-desktop"></i> مهندسی کامپیوتر</a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i> مدیریت کسب و کار</a></li>
+                <li><a href="#"><i class="fas fa-calculator"></i> حسابداری</a></li>
+                <li><a href="#"><i class="fas fa-cogs"></i> رشته‌های فنی و مهندسی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-book" style="font-size: 20px; padding-left: 5px;"></i> امور آموزشی
+            </a>
+            <ul class="submenu">
+                <li><a href="datelearning.html"><i class="fas fa-calendar-alt"></i> تقویم آموزشی</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-clock"></i> برنامه کلاسی</a></li>
+                <li><a href="samaneAsatid.html"><i class="fas fa-user-tie"></i> اساتید و مدرسان</a></li>
+                <li><a href="darsi.html"><i class="fas fa-chart-bar"></i> اعلام نمرات</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-clipboard-list"></i> مقررات آموزشی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-users" style="font-size: 20px; padding-left: 5px;"></i> امور دانشجویی
+            </a>
+            <ul class="submenu">
+                <li><a href="aboutus.html"><i class="fas fa-user-plus"></i> ثبت نام و پذیرش</a></li>
+                <li><a href="aboutus.css"><i class="fas fa-clipboard-check"></i> شرایط و ضوابط</a></li>
+                <li><a href="workshop.html"><i class="fas fa-palette"></i> فعالیت‌های فرهنگی</a></li>
+                <li><a href="manabeketab.html"><i class="fas fa-hand-holding-usd"></i> بورسیه و کمک‌هزینه</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-hands-helping"></i> پشتیبانی دانشجویی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-newspaper" style="font-size: 20px; padding-left: 5px;"></i> اخبار و رویدادها
+            </a>
+            <ul class="submenu">
+                <li><a href="news.html"><i class="fas fa-bullhorn"></i> اخبار مرکز</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-flask"></i> رویدادهای علمی</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-microphone"></i> همایش‌ها و سمینارها</a></li>
+                <li><a href="#"><i class="fas fa-briefcase"></i> فرصت‌های شغلی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-laptop" style="font-size: 20px; padding-left: 5px;"></i> خدمات الکترونیک
+            </a>
+            <ul class="submenu">
+                <li><a href="samaneomurdaneshjooii.html"><i class="fas fa-graduation-cap"></i> سامانه آموزشی</a></li>
+                <li><a href="samaneAsatid.html"><i class="fas fa-chalkboard-teacher"></i> پورتال اساتید</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-file-signature"></i> درخواست‌های اداری</a></li>
+                <li><a href="manabeketab.html"><i class="fas fa-book-open"></i> آرشیو منابع آموزشی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-search" style="font-size: 20px; padding-left: 5px;"></i> پژوهش و فناوری
+            </a>
+            <ul class="submenu">
+                <li><a href="#"><i class="fas fa-file-contract"></i> پایان‌نامه‌ها</a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> مقالات و تحقیقات</a></li>
+                <li><a href="#"><i class="fas fa-trophy"></i> دستاوردهای پژوهشی</a></li>
+                <li><a href="#"><i class="fas fa-lightbulb"></i> کارآفرینی و نوآوری</a></li>
+            </ul>
+        </li>
+    </ul>
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+    </header>
+
+<main class="research-main" style="margin-top: 200px;">
+        <div class="dashboard">
+            <h2 class="section-title">مرکز پژوهشی دانشگاه</h2>
+
+            
+            <!-- فیلتر و جستجو -->
+            <div class="research-filter">
+                <div class="search-box">
+                    <input type="text" placeholder="جستجوی پروژه یا مقاله...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="filter-options">
+                    <select class="filter-select">
+                        <option>همه حوزه‌ها</option>
+                        <option>فناوری اطلاعات</option>
+                        <option>هوش مصنوعی</option>
+                        <option>علوم داده</option>
+                        <option>امنیت سایبری</option>
+                    </select>
+                    
+                    <select class="filter-select">
+                        <option>همه وضعیت‌ها</option>
+                        <option>در حال انجام</option>
+                        <option>تکمیل شده</option>
+                        <option>آتی</option>
+                    </select>
+                    
+                    <select class="filter-select">
+                        <option>مرتب‌سازی بر اساس</option>
+                        <option>جدیدترین</option>
+                        <option>محبوب‌ترین</option>
+                        <option>قدیمی‌ترین</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="research-grid">
+                <div class="research-card">
+                    <div class="research-header">
+                        <div class="research-code">date</div>
+                        <h3 class="research-title">هوش مصنوعی در تشخیص بیماری‌ها</h3>
+                        <span class="research-category">هوش مصنوعی</span>
+                    </div>
+                    <div class="research-body">
+                        <div class="research-info">
+                            <p class="research-desc">پژوهشی در زمینه استفاده از الگوریتم‌های یادگیری عمیق برای تشخیص زودهنگام بیماری‌های صعب‌العلاج با دقت بالا</p>
+                            <div class="research-details">
+                                <div class="research-detail">
+                                    <i class="fas fa-user"></i>
+                                    <span>دکتر احمدی</span>
+                                </div>
+                                <div class="research-detail">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>فروردین 1402 - ongoing</span>
+                                </div>
+                                <div class="research-detail">
+                                    <i class="fas fa-building"></i>
+                                    <span>بخش هوش مصنوعی</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="research-footer">
+                            <span class="research-status status-ongoing">در حال انجام</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-header">
+                        <div class="research-code">date</div>
+                        <h3 class="research-title">شبکه‌های نسل ششم</h3>
+                        <span class="research-category">شبکه‌های ارتباطی</span>
+                    </div>
+                    <div class="research-body">
+                        <div class="research-info">
+                            <p class="research-desc">بررسی چالش‌ها و فرصت‌های شبکه‌های نسل ششم و ارائه راهکارهای بومی برای پیاده‌سازی</p>
+                            <div class="research-details">
+                                <div class="research-detail">
+                                    <i class="fas fa-user"></i>
+                                    <span>دکتر رضایی</span>
+                                </div>
+                                <div class="research-detail">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>مهر 1401 - اسفند 1402</span>
+                                </div>
+                                <div class="research-detail">
+                                    <i class="fas fa-building"></i>
+                                    <span>بخش ارتباطات</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="research-footer">
+                            <span class="research-status status-completed">تکمیل شده</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-header">
+                        <div class="research-code">date</div>
+                        <h3 class="research-title">اینترنت اشیاء در کشاورزی هوشمند</h3>
+                        <span class="research-category">اینترنت اشیاء</span>
+                    </div>
+                    <div class="research-body">
+                        <div class="research-info">
+                            <p class="research-desc">طراحی و پیاده‌سازی سامانه هوشمند مدیریت مزرعه بر پایه اینترنت اشیاء برای بهینه‌سازی مصرف آب</p>
+                            <div class="research-details">
+                                <div class="research-detail">
+                                    <i class="fas fa-user"></i>
+                                    <span>دکتر محمدی</span>
+                                </div>
+                                <div class="research-detail">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>تیر 1404 - ongoing</span>
+                                </div>
+                                <div class="research-detail">
+                                    <i class="fas fa-building"></i>
+                                    <span>بخش فناوری‌های نوین</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="research-footer">
+                            <span class="research-status status-ongoing">در حال انجام</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-header">
+                        <div class="research-code">date</div>
+                        <h3 class="research-title">امنیت سایبری در سیستم‌های حساس</h3>
+                        <span class="research-category">امنیت سایبری</span>
+                    </div>
+                    <div class="research-body">
+                        <div class="research-info">
+                            <p class="research-desc">ارائه راهکارهای امنیتی نوین برای حفاظت از سیستم‌های حساس در برابر تهدیدات سایبری پیشرفته</p>
+                            <div class="research-details">
+                                <div class="research-detail">
+                                    <i class="fas fa-user"></i>
+                                    <span>دکتر حسینی</span>
+                                </div>
+                                <div class="research-detail">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>اردیبهشت 1401 - دی 1404</span>
+                                </div>
+                                <div class="research-detail">
+                                    <i class="fas fa-building"></i>
+                                    <span>بخش امنیت</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="research-footer">
+                            <span class="research-status status-completed">تکمیل شده</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-header">
+                        <div class="research-code"> Date </div>
+                        <h3 class="research-title">پردازش زبان طبیعی فارسی</h3>
+                        <span class="research-category">پردازش زبان طبیعی</span>
+                    </div>
+                    <div class="research-body">
+                        <div class="research-info">
+                            <p class="research-desc">توسعه مدل‌های پردازش زبان طبیعی برای زبان فارسی با تمرکز بر درک مطلب و تولید زبان</p>
+                            <div class="research-details">
+                                <div class="research-detail">
+                                    <i class="fas fa-user"></i>
+                                    <span>دکتر کریمی</span>
+                                </div>
+                                <div class="research-detail">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>شهریور 1403 - ongoing</span>
+                                </div>
+                                <div class="research-detail">
+                                    <i class="fas fa-building"></i>
+                                    <span>بخش داده‌کاوی</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="research-footer">
+                            <span class="research-status status-ongoing">در حال انجام</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-header">
+                        <div class="research-code"> date </div>
+                        <h3 class="research-title">رایانش کوانتومی و کاربردهای آن</h3>
+                        <span class="research-category">رایانش کوانتومی</span>
+                    </div>
+                    <div class="research-body">
+                        <div class="research-info">
+                            <p class="research-desc">بررسی مفاهیم پایه رایانش کوانتومی و امکان‌سنجی پیاده‌سازی الگوریتم‌های کوانتومی در مسائل بهینه‌سازی</p>
+                            <div class="research-details">
+                                <div class="research-detail">
+                                    <i class="fas fa-user"></i>
+                                    <span>دکتر امینی</span>
+                                </div>
+                                <div class="research-detail">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>مرداد 1400 - خرداد 1403</span>
+                                </div>
+                                <div class="research-detail">
+                                    <i class="fas fa-building"></i>
+                                    <span>بخش محاسبات پیشرفته</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="research-footer">
+                            <span class="research-status status-completed">تکمیل شده</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="facilities-section">
+                <h2 class="section-title">امکانات تحهیزات پژوهشی</h2>
+                
+                <div class="facilities-container">
+                    <div class="facilities-tabs">
+                        <div class="facility-tab active" data-tab="labs">Equipment</div>
+                        <div class="facility-tab" data-tab="equipment">تجهیزات</div>
+                        <div class="facility-tab" data-tab="software">نرم‌افزارها</div>
+                    </div>
+                    
+                    <div class="facility-content active" id="labs">
+                        <div class="facility-list">
+                            <div class="facility-item">
+                                <div class="facility-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h3 class="facility-title">Equipment هوش مصنوعی</h3>
+                                <p class="facility-desc">مجهز به سیستم‌های پردازش گرافیکی پیشرفته برای آموزش مدل‌های یادگیری عمیق</p>
+                            </div>
+                            
+                            <div class="facility-item">
+                                <div class="facility-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3 class="facility-title">Equipment امنیت سایبری</h3>
+                                <p class="facility-desc">شامل محیط‌های شبیه‌سازی شده برای تست نفوذ و ارزیابی امنیتی</p>
+                            </div>
+                            
+                            <div class="facility-item">
+                                <div class="facility-icon">
+                                    <i class="fas fa-network-wired"></i>
+                                </div>
+                                <h3 class="facility-title">Equipment شبکه‌های نوین</h3>
+                                <p class="facility-desc">مجهز به آخرین تجهیزات ارتباطی برای پژوهش در زمینه شبکه‌های نسل آینده</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="facility-content" id="equipment">
+                        <div class="facility-list">
+                            
+                            
+                            <div class="facility-item">
+                                <div class="facility-icon">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <h3 class="facility-title">پردازنده‌های گرافیکی</h3>
+                                <p class="facility-desc">کارت‌های گرافیک پیشرفته برای پردازش موازی و آموزش مدل‌های هوش مصنوعی</p>
+                            </div>
+                            
+                            <div class="facility-item">
+                                <div class="facility-icon">
+                                    <i class="fas fa-wifi"></i>
+                                </div>
+                                <h3 class="facility-title">تجهیزات شبکه</h3>
+                                <p class="facility-desc">تجهیزات پیشرفته شبکه برای شبیه‌سازی و testing محیط‌های ارتباطی مختلف</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="facility-content" id="software">
+                        <div class="facility-list">
+                            <div class="facility-item">
+                                <div class="facility-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3 class="facility-title">نرم‌افزارهای تحلیل داده</h3>
+                                <p class="facility-desc">دسترسی به آخرین نسخه‌های نرم‌افزارهای تخصصی تحلیل داده و یادگیری ماشین</p>
+                            </div>
+                            
+                            <div class="facility-item">
+                                <div class="facility-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <h3 class="facility-title">پلتفرم‌های توسعه</h3>
+                                <p class="facility-desc">محیط‌های توسعه یکپارچه و کتابخانه‌های تخصصی برای پیاده‌سازی پروژه‌های نرم‌افزاری</p>
+                            </div>
+                            
+                            <div class="facility-item">
+                                <div class="facility-icon">
+                                    <i class="fas fa-cloud"></i>
+                                </div>
+                                <h3 class="facility-title">رایانش ابری</h3>
+                                <p class="facility-desc">دسترسی به پلتفرم‌های رایانش ابری برای پردازش‌های سنگین و ذخیره‌سازی ابری</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="research-news">
+                <h2 class="section-title">اخبار و رویدادهای پژوهشی</h2>
+                
+                <div class="news-grid">
+                    <div class="news-item">
+                        <div class="news-image" style="background-image: url('https://via.placeholder.com/300x180/6f42c1/FFFFFF?text=خبر+پژوهشی')"></div>
+                        <div class="news-content">
+                            <div class="news-date"> your date </div>
+                            <h3 class="news-title"> title news and events recearch </h3>
+                            <p class="news-desc">caption and details or comment</p>
+                            <a href="#" class="news-link">ادامه مطلب <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="news-item">
+                        <div class="news-image" style="background-image: url('https://via.placeholder.com/300x180/3A6EA5/FFFFFF?text=کارگاه+آموزشی')"></div>
+                        <div class="news-content">
+                            <div class="news-date"> your date </div>
+                            <h3 class="news-title"> title news and events recearch </h3>
+                            <p class="news-desc">caption and details or comment</p>
+                            <a href="#" class="news-link">ادامه مطلب <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="news-item">
+                        <div class="news-image" style="background-image: url('https://via.placeholder.com/300x180/28a745/FFFFFF?text=دستاورد+علمی')"></div>
+                        <div class="news-content">
+                            <div class="news-date"> your date </div>
+                            <h3 class="news-title"> title news and events recearch </h3>
+                            <p class="news-desc">caption and details or comment</p>
+                            <a href="#" class="news-link">ادامه مطلب <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h2 class="section-title">آمار مرکز پژوهشی</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">پروژه تحقیقاتی</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">پایان‌نامه</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">مقاله ISI</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">همکاری صنعتی</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    
+    
+    
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <h3 class="footer-title">درباره سیستم</h3>
+                <p>سیستم مدیریت یکپارچه نیروهای مسلح با آخرین فناوری‌های روز دنیا طراحی شده است تا امکان مدیریت هوشمند و هماهنگ تمامی بخش‌ها را فراهم آورد.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><img src="img/03.png" style="color: #eee; width: 33px;"></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col footer-links">
+                <h3 class="footer-title">لینک‌های سریع</h3>
+                <ul>
+                    <li><a href="news.html"><i class="fas fa-chevron-left"></i> اخبار و اطلاعیه‌ها</a></li>
+                    <li><a href="login.html"><i class="fas fa-chevron-left"></i> پورتال مدیریتی</a></li>
+                    <li><a href="upload.html"><i class="fas fa-chevron-left"></i> ارسال عکس</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col footer-contact">
+                <h3 class="footer-title">تماس با ما</h3>
+                <p><i class="fas fa-phone-alt"></i> تلفن: ۱۲۳۴۵-۰۲۱</p>
+                <p><i class="fas fa-envelope"></i> ایمیل: namalom@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> آدرس :</p>
+                <p><i class="fas fa-clock"></i> ساعت کاری: ۷:۳۰ تا ۱۵:۳۰</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p style="font-family: parastoo;">© 1404 - کلیه حقوق این سایت متعلق به مرکز علمی کاربردی شهدای مهندسی نزاجا - بروجرد میباشد</p>
+    <a href="#" class="footer-button">
+        <div class="footer-text">
+            <span>طراحی و توسعه توسط:</span>
+            <span class="developer-name">HAMED YEGANEH NIKO</span>
+        </div>
+        <i class="fas fa-code"></i>
+    </a>
+        </div>
+    </footer>
+    <div class="floating-support">
+    <div class="support-btn">
+        <i class="fas fa-headset"></i>
+    </div>
+    
+    <div class="support-container">
+        <div class="support-header">
+            <h3>LONEZAJA</h3>
+            <p> از طرق کیک روی اپ پیام رسان پشتیبانی ما می توانید ارتباط بگیرید با ما ! </p>
+        </div>
+        
+        <div class="support-body">
+            <div class="messengers">
+                <a href="https://ble.ir/your-channel" target="_blank" class="messenger-btn">
+                    <img src="bale-color.png" style="width: 50px;" >
+                    <span>بله</span>
+                </a>
+                
+                <a href="https://eitaa.com/your-channel" target="_blank" class="messenger-btn">
+                    <img src="eitaa-icon-colorful.png" style="width: 50px;" >
+                    <span>ایتا</span>
+                </a>
+
+            </div>
+            
+            <div class="support-slider">
+                <div class="slider-track">
+                   
+                    <div class="slider-item">
+                        <a href="https://eitaa.com/your-channel" target="_blank">
+                            <img src="eitaa-icon-colorful.png" style="width: 50px;" >
+                            <span>ایتا</span>
+                        </a>
+                    </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+<style>
+    /* استایل پشتیبانی شناور */
+.floating-support {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 9999;
+}
+
+.support-btn {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(26, 58, 111, 0.5);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.support-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(26, 58, 111, 0.7);
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(58, 110, 165, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0);
+    }
+}
+
+.support-container {
+    position: absolute;
+    bottom: 90px;
+    left: 0;
+    width: 300px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: none;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.support-container.active {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.support-header {
+    background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.support-header h3 {
+    font-family: 'Parastoo';
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.support-header p {
+    font-family: 'B Nazanin';
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.support-body {
+    padding: 20px;
+}
+
+.messengers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.messenger-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    font-family: 'B Nazanin';
+    text-align: center;
+}
+
+.messenger-btn:hover {
+    background: var(--secondary-blue);
+    color: white;
+    transform: translateY(-5px);
+}
+
+.messenger-btn i {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.messenger-btn span {
+    font-size: 0.85rem;
+}
+
+.support-slider {
+    background: var(--light-accent);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 15px;
+    padding: 5px 0;
+}
+
+.slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slider-item {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+    width: 80px;
+    text-align: center;
+}
+
+.slider-item a {
+    display: block;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.slider-item a:hover {
+    transform: scale(1.1);
+}
+
+.slider-item i {
+    font-size: 30px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.slider-item span {
+    font-family: 'B Nazanin';
+    font-size: 0.75rem;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .floating-support {
+        bottom: 20px;
+        left: 20px;
+    }
+    
+    .support-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+    
+    .support-container {
+        width: 280px;
+        left: -100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-support {
+        bottom: 15px;
+        left: 15px;
+    }
+    
+    .support-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 18px;
+    }
+    
+    .support-container {
+        width: 260px;
+        left: -110px;
+    }
+    
+    .messengers {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<script>
+    
+document.addEventListener('DOMContentLoaded', function() {
+    const supportBtn = document.querySelector('.support-btn');
+    const supportContainer = document.querySelector('.support-container');
+    
+    supportBtn.addEventListener('click', function() {
+        supportContainer.classList.toggle('active');
+    });
+    
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.floating-support')) {
+            supportContainer.classList.remove('active');
+        }
+    });
+    
+    const sliderTrack = document.querySelector('.slider-track');
+    let slideIndex = 0;
+    
+    function autoSlide() {
+        if (sliderTrack) {
+            slideIndex = (slideIndex + 1) % 5;
+            sliderTrack.scrollTo({
+                left: slideIndex * 95,
+                behavior: 'smooth'
+            });
+        }
+    }
+    
+    setInterval(autoSlide, 3000);
+});
+</script>
+    <script src="script.js"></script>
+<script>
+            
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navList = document.querySelector('.nav-list');
+            
+            hamburger.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navList.classList.toggle('active');
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 992) {
+                        hamburger.classList.remove('active');
+                    }
+                });
+            });
+        });
+</script>
+<script>
+        // اسکریپت تب‌های امکانات پژوهشی
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.facility-tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // حذف کلاس active از همه تب‌ها
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // اضافه کردن کلاس active به تب انتخاب شده
+                    this.classList.add('active');
+                    
+                    // مخفی کردن همه محتواها
+                    document.querySelectorAll('.facility-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // نمایش محتوای مرتبط با تب انتخاب شده
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // اسکریپت جستجو و فیلتر
+            const searchInput = document.querySelector('.search-box input');
+            const filterSelects = document.querySelectorAll('.filter-select');
+            const researchCards = document.querySelectorAll('.research-card');
+            
+            function filterResearch() {
+                const searchText = searchInput.value.toLowerCase();
+                const fieldValue = filterSelects[0].value;
+                const statusValue = filterSelects[1].value;
+                const sortValue = filterSelects[2].value;
+                
+                researchCards.forEach(card => {
+                    const title = card.querySelector('.research-title').textContent.toLowerCase();
+                    const code = card.querySelector('.research-code').textContent.toLowerCase();
+                    const category = card.querySelector('.research-category').textContent;
+                    const status = card.querySelector('.research-status').textContent;
+                    
+                    const matchesSearch = title.includes(searchText) || code.includes(searchText);
+                    const matchesField = fieldValue === 'همه حوزه‌ها' || category === fieldValue;
+                    const matchesStatus = statusValue === 'همه وضعیت‌ها' || 
+                                        (statusValue === 'در حال انجام' && status === 'در حال انجام') ||
+                                        (statusValue === 'تکمیل شده' && status === 'تکمیل شده') ||
+                                        (statusValue === 'آتی' && status === 'آتی');
+                    
+                    if (matchesSearch && matchesField && matchesStatus) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            searchInput.addEventListener('input', filterResearch);
+            filterSelects.forEach(select => {
+                select.addEventListener('change', filterResearch);
+            });
+        });
+    </script>
+</body>
+</html>

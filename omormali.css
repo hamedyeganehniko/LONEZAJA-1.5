@@ -1,0 +1,1263 @@
+        :root {
+            --primary-light: #F8F9FA;
+            --primary-dark: #1A3A6F;
+            --secondary-blue: #3A6EA5;
+            --accent-silver: #C0C0C0;
+            --text-dark: #343A40;
+            --text-gray: #6C757D;
+            --light-accent: #E9ECEF;
+            --hover-blue: #3971d1;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            direction: rtl;
+        }
+        
+        body {
+            font-family: 'B Titr', 'B Nazanin', Tahoma, sans-serif;
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        .main-header {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--accent-silver);
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .logo-text p {
+            font-family: 'B Nazanin';
+            font-size: 0.9rem;
+            color: var(--accent-silver);
+            margin-top: 3px;
+        }
+        
+        .news-ticker {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 10px 0;
+            position: fixed;
+            top: 80px;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 3px 10px var(--shadow-color);
+        }
+        
+        .ticker-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ticker-label {
+            background-color: var(--primary-dark);
+            padding: 15px 30px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-left: 15px;
+        }
+        
+        .ticker-content {
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col {
+            margin-bottom: 30px;
+        }
+        
+        .footer-title {
+            color: var(--accent-silver);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-blue);
+        }
+        
+        .footer-about p {
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--accent-silver);
+            text-decoration: none;
+            font-family: 'B Nazanin';
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-left: 10px;
+            color: var(--secondary-blue);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-10px);
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+        }
+        
+        .footer-contact i {
+            margin-left: 10px;
+            color: var(--secondary-blue);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-silver);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-blue);
+            color: white;
+            transform: translateY(-5px) rotate(10deg);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+        }
+        
+        /* ریسپانسیو */
+        @media (max-width: 992px) {
+            .info-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .calendar-grid,
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs-header {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            border-radius: 100px;
+            width: 10px;
+            height: 15px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background:var(--primary-dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-blue);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-dark);
+        }
+        
+        @font-face {
+            font-family: Parastoo;
+            src: url('Parastoo-Bold.eot');
+            src: url('Parastoo-Bold.eot?#iefix') format('embedded-opentype'),
+                 url('Parastoo-Bold.woff') format('woff'),
+                 url('Parastoo-Bold.ttf') format('truetype');
+            font-weight: bold;
+        }
+.main-nav {
+    margin-right: auto;
+    position: relative;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 5px;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-family: 'B Nazanin';
+    font-size: 1rem;
+    display: block;
+    transition: all 0.3s;
+}
+
+.nav-link:hover {
+    background-color: var(--hover-blue);
+}
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: white;
+    min-width: 200px;
+    border-radius: 0px 0px 8px 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.nav-item:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.submenu li a {
+    color: var(--text-dark);
+    padding: 8px 20px;
+    display: block;
+    text-decoration: none;
+    font-family: 'B Nazanin';
+    transition: all 0.3s;
+}
+
+.submenu li a:hover {
+    background-color: var(--light-accent);
+    color: var(--primary-dark);
+    padding-right: 25px;
+}
+
+.hamburger {
+    display: none;
+    width: 30px;
+    height: 20px;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    z-index: 1001;
+}
+
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.3s;
+}
+
+/* استایل‌های ریسپانسیو برای منو */
+@media (max-width: 992px) {
+    .main-nav {
+        margin-right: 0;
+    }
+    
+    .nav-list {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: var(--primary-dark);
+        flex-direction: column;
+        padding: 100px 20px 20px;
+        transition: all 0.5s ease;
+        z-index: 1000;
+    }
+    
+    .nav-list.active {
+        right: 0;
+    }
+    
+    .nav-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .submenu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background-color: transparent;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        padding: 0;
+    }
+    
+    .nav-item:hover .submenu {
+        max-height: 500px;
+    }
+    
+    .submenu li a {
+        color: var(--accent-silver);
+        padding-right: 30px;
+    }
+    
+    .submenu li a:hover {
+        background-color: transparent;
+        color: white;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 480px) {
+    * {
+        font-size: 12px;
+    }
+    .nav-link {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root {
+            /* پالت رنگی اصلی */
+            --primary-light: #F8F9FA;
+            --primary-dark: #1A3A6F;
+            --secondary-blue: #3A6EA5;
+            --accent-silver: #C0C0C0;
+            --text-dark: #343A40;
+            --text-gray: #6C757D;
+            
+            /* رنگ‌های تکمیلی */
+            --light-accent: #E9ECEF;
+            --hover-blue: #3971d1;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            
+            /* رنگ‌های مالی */
+            --success-green: #28a745;
+            --warning-orange: #ffc107;
+            --danger-red: #dc3545;
+            --info-cyan: #17a2b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'B Titr', 'B Nazanin', Tahoma, sans-serif;
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        /* استایل‌های اصلی */
+        .financial-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .financial-header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .financial-title {
+            color: var(--primary-dark);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-family: 'Parastoo';
+            position: relative;
+            display: inline-block;
+        }
+        
+        .financial-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-blue), var(--primary-dark));
+            border-radius: 2px;
+        }
+        
+        .financial-subtitle {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-family: 'B Nazanin';
+        }
+        
+        /* کارت‌های آماری */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--secondary-blue);
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 60px;
+            height: 60px;
+            background: var(--light-accent);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .icon-success { background: linear-gradient(135deg, var(--success-green), #20c997); }
+        .icon-warning { background: linear-gradient(135deg, var(--warning-orange), #fd7e14); }
+        .icon-danger { background: linear-gradient(135deg, var(--danger-red), #e4606d); }
+        .icon-info { background: linear-gradient(135deg, var(--info-cyan), #39c0ed); }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-family: 'Parastoo';
+        }
+        
+        .stat-label {
+            color: var(--text-gray);
+            font-family: 'B Nazanin';
+            font-size: 1.1rem;
+        }
+        
+        /* جدول شهریه */
+        .tuition-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px var(--shadow-color);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-accent);
+        }
+        
+        .section-title {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            font-family: 'Parastoo';
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -17px;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary-blue);
+        }
+        
+        .tuition-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .tuition-table th {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-blue));
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-family: 'B Nazanin';
+            font-weight: normal;
+            font-size: 1.1rem;
+        }
+        
+        .tuition-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--light-accent);
+            font-family: 'B Nazanin';
+        }
+        
+        .tuition-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .tuition-table tr:nth-child(even) {
+            background-color: var(--primary-light);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-family: 'B Nazanin';
+        }
+        
+        .status-paid {
+            background-color: rgba(40, 167, 69, 0.15);
+            color: var(--success-green);
+        }
+        
+        .status-pending {
+            background-color: rgba(255, 193, 7, 0.15);
+            color: var(--warning-orange);
+        }
+        
+        .status-overdue {
+            background-color: rgba(220, 53, 69, 0.15);
+            color: var(--danger-red);
+        }
+        
+        /* جدول زمان‌بندی */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .schedule-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            position: relative;
+            overflow: hidden;
+            border-right: 4px solid var(--secondary-blue);
+        }
+        
+        .schedule-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-blue), var(--primary-dark));
+        }
+        
+        .schedule-title {
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            font-family: 'Parastoo';
+        }
+        
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--light-accent);
+        }
+        
+        .schedule-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .schedule-label {
+            color: var(--text-gray);
+            font-family: 'B Nazanin';
+        }
+        
+        .schedule-value {
+            color: var(--primary-dark);
+            font-family: 'B Nazanin';
+            font-weight: bold;
+        }
+        
+        /* بخش اطلاع‌رسانی */
+        .info-section {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #e6eff9 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(58, 110, 165, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+        
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .info-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--light-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--secondary-blue);
+            margin-left: 15px;
+        }
+        
+        .info-card-title {
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            font-family: 'Parastoo';
+        }
+        
+        .info-card-content {
+            color: var(--text-gray);
+            font-family: 'B Nazanin';
+            line-height: 1.8;
+            flex-grow: 1;
+        }
+        
+        .info-card-footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-accent);
+        }
+        
+        .info-link {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            font-family: 'B Nazanin';
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        .info-link i {
+            margin-right: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .info-link:hover {
+            color: var(--hover-blue);
+        }
+        
+        .info-link:hover i {
+            transform: translateX(-5px);
+        }
+        
+        /* بخش اقدامات سریع */
+        .quick-actions {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px var(--shadow-color);
+            margin-bottom: 50px;
+        }
+        
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .action-card {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #e6f0fa 100%);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(58, 110, 165, 0.2);
+            border-color: var(--secondary-blue);
+        }
+        
+        .action-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2rem;
+            color: var(--secondary-blue);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .action-title {
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-family: 'Parastoo';
+        }
+        
+        .action-desc {
+            color: var(--text-gray);
+            font-family: 'B Nazanin';
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .action-btn {
+            display: inline-block;
+            background: var(--primary-dark);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'B Nazanin';
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            background: var(--hover-blue);
+            box-shadow: 0 5px 15px rgba(58, 110, 165, 0.4);
+        }
+        
+        /* بخش سوالات متداول */
+        .faq-section {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #e6eff9 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'B Nazanin';
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            font-family: 'B Nazanin';
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 20px 20px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        /* دکمه بازگشت */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            background: var(--primary-dark);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'B Nazanin';
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: var(--hover-blue);
+            box-shadow: 0 5px 15px rgba(58, 110, 165, 0.4);
+        }
+        
+        .back-btn i {
+            margin-right: 8px;
+        }
+        
+        /* ریسپانسیو */
+        @media (max-width: 1200px) {
+            .financial-title {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .stats-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .financial-title {
+                font-size: 1.8rem;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .tuition-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .financial-title {
+                font-size: 1.6rem;
+            }
+            
+            .financial-subtitle {
+                font-size: 1rem;
+            }
+            
+            .stat-value {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+
+
+        /* بخش اطلاعات بانکی */
+        .bank-info {
+            background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+            border-radius: 12px;
+            padding: 30px;
+            color: white;
+            margin-bottom: 50px;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .bank-info-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .bank-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-left: 15px;
+        }
+        
+        .bank-info-title {
+            font-size: 1.5rem;
+            font-family: 'Parastoo';
+        }
+        
+        .bank-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .bank-detail {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .bank-detail-title {
+            font-size: 0.9rem;
+            color: var(--accent-silver);
+            margin-bottom: 8px;
+            font-family: 'B Nazanin';
+        }
+        
+        .bank-detail-value {
+            font-size: 1.1rem;
+            font-family: 'Parastoo';
+            word-break: break-all;
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 8px;
+            font-family: 'B Nazanin';
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* بخش پشتیبانی */
+        .support-section {
+            background: var(--light-accent);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .support-title {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-family: 'Parastoo';
+        }
+        
+        .support-desc {
+            color: var(--text-gray);
+            margin-bottom: 25px;
+            font-family: 'B Nazanin';
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .support-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .support-option {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .support-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .support-option-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 15px;
+            color: white;
+            background: linear-gradient(135deg, var(--secondary-blue), var(--primary-dark));
+        }
+        
+        .support-option-title {
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-family: 'Parastoo';
+        }
+        
+        .support-option-desc {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            font-family: 'B Nazanin';
+        }
+        
+        /* دکمه بازگشت */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            background: var(--primary-dark);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'B Nazanin';
+            margin-top: 30px;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: var(--hover-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* افکت‌های ویژه */
+        .tech-dots {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.1;
+        }
+        
+        .tech-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: var(--secondary-blue);
+            border-radius: 50%;
+            opacity: 0;
+            animation: dotFade 4s infinite;
+        }
+        

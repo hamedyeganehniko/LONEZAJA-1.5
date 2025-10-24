@@ -1,0 +1,791 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> سامانه اساتید دانشگاهی |  مرکز آموزشی شهدای مهندسی نزاجا - بروجرد</title>
+        <link rel="stylesheet" href="samaneAsatid.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+        .footer-button {
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 11px 12px;
+            background: linear-gradient(135deg, #1A3A6F 0%, #3A6EA5 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            z-index: 1;
+        }
+        
+        .footer-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 114, 255, 0.4);
+            color: #fff;
+        }
+        
+        .footer-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1A3A6F 0%, #4facfe71 100%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+        
+        .footer-button:hover::before {
+            opacity: 1;
+        }
+        
+        .footer-button i {
+            margin-left: 10px;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .footer-button:hover i {
+            transform: translateX(5px) rotate(360deg);
+        }
+        
+        .footer-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+        
+        .developer-name {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 30px rgba(0, 114, 255, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+        }
+        
+        .footer-button {
+            animation: pulse 3s infinite ease-in-out;
+        }
+</style>
+    </head>
+
+    <body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="logo-test-2.png" alt="لوگو سیستم" class="logo-img">
+                <div class="logo-text">
+                    <h1 style="font-family: parastoo;"> مرکز آموزش علمی کاربردی شهدای مهندسی نزاجا_بروجرد</h1>
+                    <p>مرکز علمی کاربردی بروجرد</p>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" style="margin-right: 250px;">
+    <ul class="nav-list">
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-home" style="font-size: 20px; padding-left: 5px;"></i> صفحه اصلی
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-info-circle" style="font-size: 20px; padding-left: 5px;"></i> درباره مرکز
+            </a>
+            <ul class="submenu">
+                <li><a href="aboutus.html"><i class="fas fa-history"></i> تاریخچه و معرفی</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-bullseye"></i> اهداف و ماموریت‌ها</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-file-alt"></i> اساسنامه و مقررات</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-phone"></i> تماس با ما</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-graduation-cap" style="font-size: 20px; padding-left: 5px;"></i> رشته‌های تحصیلی
+            </a>
+            <ul class="submenu">
+                <li><a href="#"><i class="fas fa-laptop-code"></i> مهندسی فناوری اطلاعات</a></li>
+                <li><a href="#"><i class="fas fa-desktop"></i> مهندسی کامپیوتر</a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i> مدیریت کسب و کار</a></li>
+                <li><a href="#"><i class="fas fa-calculator"></i> حسابداری</a></li>
+                <li><a href="#"><i class="fas fa-cogs"></i> رشته‌های فنی و مهندسی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-book" style="font-size: 20px; padding-left: 5px;"></i> امور آموزشی
+            </a>
+            <ul class="submenu">
+                <li><a href="datelearning.html"><i class="fas fa-calendar-alt"></i> تقویم آموزشی</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-clock"></i> برنامه کلاسی</a></li>
+                <li><a href="samaneAsatid.html"><i class="fas fa-user-tie"></i> اساتید و مدرسان</a></li>
+                <li><a href="darsi.html"><i class="fas fa-chart-bar"></i> اعلام نمرات</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-clipboard-list"></i> مقررات آموزشی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-users" style="font-size: 20px; padding-left: 5px;"></i> امور دانشجویی
+            </a>
+            <ul class="submenu">
+                <li><a href="aboutus.html"><i class="fas fa-user-plus"></i> ثبت نام و پذیرش</a></li>
+                <li><a href="aboutus.css"><i class="fas fa-clipboard-check"></i> شرایط و ضوابط</a></li>
+                <li><a href=""><i class="fas fa-palette"></i> فعالیت‌های فرهنگی</a></li>
+                <li><a href=""><i class="fas fa-hand-holding-usd"></i> بورسیه و کمک‌هزینه</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-hands-helping"></i> پشتیبانی دانشجویی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-newspaper" style="font-size: 20px; padding-left: 5px;"></i> اخبار و رویدادها
+            </a>
+            <ul class="submenu">
+                <li><a href="news.html"><i class="fas fa-bullhorn"></i> اخبار مرکز</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-flask"></i> رویدادهای علمی</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-microphone"></i> همایش‌ها و سمینارها</a></li>
+                <li><a href="#"><i class="fas fa-briefcase"></i> فرصت‌های شغلی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-laptop" style="font-size: 20px; padding-left: 5px;"></i> خدمات الکترونیک
+            </a>
+            <ul class="submenu">
+                <li><a href="samaneomurdaneshjooii.html"><i class="fas fa-graduation-cap"></i> سامانه آموزشی</a></li>
+                <li><a href="samaneAsatid.html"><i class="fas fa-chalkboard-teacher"></i> پورتال اساتید</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-file-signature"></i> درخواست‌های اداری</a></li>
+                <li><a href=""><i class="fas fa-book-open"></i> آرشیو منابع آموزشی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-search" style="font-size: 20px; padding-left: 5px;"></i> پژوهش و فناوری
+            </a>
+            <ul class="submenu">
+                <li><a href="#"><i class="fas fa-file-contract"></i> پایان‌نامه‌ها</a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> مقالات و تحقیقات</a></li>
+                <li><a href="#"><i class="fas fa-trophy"></i> دستاوردهای پژوهشی</a></li>
+                <li><a href="#"><i class="fas fa-lightbulb"></i> کارآفرینی و نوآوری</a></li>
+            </ul>
+        </li>
+    </ul>
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+    </header>
+<main class="main-content" style="margin-top: 200px;">
+    <div class="dashboard">
+        <h2 class="section-title" style="font-family: parastoo;">سامانه اساتید</h2>
+        
+        <div class="tech-dots">
+            <div class="tech-dot" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+            <div class="tech-dot" style="top: 70%; left: 80%; animation-delay: 1s;"></div>
+            <div class="tech-dot" style="top: 40%; left: 50%; animation-delay: 2s;"></div>
+            <div class="tech-dot" style="top: 30%; left: 70%; animation-delay: 3s;"></div>
+        </div>
+
+        <div class="modern-news-container" style="margin-bottom: 40px;">
+            <div class="featured-news">
+                <div class="featured-slider">
+                    <div class="featured-slide active">
+                        <div class="featured-image" style="background-image: url('professors-hero.jpg'); background-position: center;"></div>
+                        <div class="featured-content">
+                            <span class="news-badge">معرفی سامانه</span>
+                            <h3 class="featured-title">سامانه مدیریت اطلاعات اساتید</h3>
+                            <p class="featured-desc">این سامانه به منظور ارائه اطلاعات جامع و دسترسی آسان به مشخصات، سوابق و اطلاعات تماس اساتید محترم دانشگاه طراحی شده است. دانشجویان می‌توانند از طریق این سامانه با اساتید خود ارتباط برقرار کنند.</p>
+                            <a href="#professors-list" class="read-more-btn">مشاهده اساتید <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-section" style="margin-bottom: 40px;">
+            <h3 class="section-subtitle" style="color: var(--primary-dark); font-family: 'Parastoo'; margin-bottom: 20px; text-align: center;">اساتید بر اساس گروه‌های آموزشی</h3>
+            
+            <div class="category-filters">
+                <button class="filter-btn active" data-filter="all">همه اساتید</button>
+                <button class="filter-btn" data-filter="computer">مهندسی کامپیوتر</button>
+                <button class="filter-btn" data-filter="it">فناوری اطلاعات</button>
+                <button class="filter-btn" data-filter="management">مدیریت کسب و کار</button>
+                <button class="filter-btn" data-filter="accounting">حسابداری</button>
+            </div>
+        </div>
+
+        <div id="professors-list" class="professors-grid">
+            <div class="professor-card" data-category="computer">
+                <div class="professor-image">
+                    <img src="https://via.placeholder.com/250x250/3A6EA5/FFFFFF?text=دکتر+احمدی" alt=" teacher photo ">
+                    <div class="professor-overlay">
+                        <div class="social-links">
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="professor-info">
+                    <h3 class="professor-name"> teacher name </h3>
+                    <p class="professor-title">استادیار مهندسی کامپیوتر</p>
+                    <p class="professor-department">گروه مهندسی کامپیوتر</p>
+                    <div class="professor-meta">
+                        <span><i class="fas fa-graduation-cap"></i> degree</span>
+                        <span><i class="fas fa-book"></i> Skills </span>
+                    </div>
+                    <a href="#" class="card-btn" style="text-decoration: none;">مشاهده پروفایل</a>
+                </div>
+            </div>
+
+            <div class="professor-card" data-category="it">
+                <div class="professor-image">
+                    <img src="https://via.placeholder.com/250x250/3A6EA5/FFFFFF?text=دکتر+محمدی" alt=" photo teacher ">
+                    <div class="professor-overlay">
+                        <div class="social-links">
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="professor-info">
+                    <h3 class="professor-name"> teacher name </h3>
+                    <p class="professor-title">دانشیار فناوری اطلاعات</p>
+                    <p class="professor-department">گروه فناوری اطلاعات</p>
+                    <div class="professor-meta">
+                        <span><i class="fas fa-graduation-cap"></i> degree</span>
+                        <span><i class="fas fa-book"></i> Skills </span>
+                    </div>
+                    <a href="#" class="card-btn"  style="text-decoration: none;">مشاهده پروفایل</a>
+                </div>
+            </div>
+
+            <div class="professor-card" data-category="management">
+                <div class="professor-image">
+                    <img src="https://via.placeholder.com/250x250/3A6EA5/FFFFFF?text=دکتر+جعفری" alt=" teacher photo ">
+                    <div class="professor-overlay">
+                        <div class="social-links">
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="professor-info">
+                    <h3 class="professor-name"> teacher name </h3>
+                    <p class="professor-title">استاد مدیریت کسب و کار</p>
+                    <p class="professor-department">گروه مدیریت</p>
+                    <div class="professor-meta">
+                        <span><i class="fas fa-graduation-cap"></i> degree</span>
+                        <span><i class="fas fa-book"></i> Skills </span>
+                    </div>
+                    <a href="#" class="card-btn"  style="text-decoration: none;">مشاهده پروفایل</a>
+                </div>
+            </div>
+
+            <div class="professor-card" data-category="accounting">
+                <div class="professor-image">
+                    <img src="https://via.placeholder.com/250x250/3A6EA5/FFFFFF?text=دکتر+رحیمی" alt=" techer photo ">
+                    <div class="professor-overlay">
+                        <div class="social-links">
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="professor-info">
+                    <h3 class="professor-name"> teacher name </h3>
+                    <p class="professor-title">استادیار حسابداری</p>
+                    <p class="professor-department">گروه حسابداری</p>
+                    <div class="professor-meta">
+                        <span><i class="fas fa-graduation-cap"></i> degree</span>
+                        <span><i class="fas fa-book"></i> Skills </span>
+                    </div>
+                    <a href="#" class="card-btn"  style="text-decoration: none;">مشاهده پروفایل</a>
+                </div>
+            </div>
+
+            <div class="professor-card" data-category="computer">
+                <div class="professor-image">
+                    <img src="https://via.placeholder.com/250x250/3A6EA5/FFFFFF?text=دکتر+کریمی" alt=" teacher photo ">
+                    <div class="professor-overlay">
+                        <div class="social-links">
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="professor-info">
+                    <h3 class="professor-name"> teacher name </h3>
+                    <p class="professor-title">استاد تمام مهندسی کامپیوتر</p>
+                    <p class="professor-department">گروه مهندسی کامپیوتر</p>
+                    <div class="professor-meta">
+                        <span><i class="fas fa-graduation-cap"></i> degree</span>
+                        <span><i class="fas fa-book"></i> Skills </span>
+                    </div>
+                    <a href="#" class="card-btn"  style="text-decoration: none;">مشاهده پروفایل</a>
+                </div>
+            </div>
+
+            <div class="professor-card" data-category="it">
+                <div class="professor-image">
+                    <img src="https://via.placeholder.com/250x250/3A6EA5/FFFFFF?text=دکتر+فروغی" alt=" teacher photo ">
+                    <div class="professor-overlay">
+                        <div class="social-links">
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="professor-info">
+                    <h3 class="professor-name"> teacher name </h3>
+                    <p class="professor-title">دانشیار فناوری اطلاعات</p>
+                    <p class="professor-department">گروه فناوری اطلاعات</p>
+                    <div class="professor-meta">
+                        <span><i class="fas fa-graduation-cap"></i> degree</span>
+                        <span><i class="fas fa-book"></i> Skills </span>
+                    </div>
+                    <a href="#" class="card-btn" style="text-decoration: none;">مشاهده پروفایل</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-section" style="margin-top: 60px;">
+            <div class="modern-news-container">
+                <h3 class="section-subtitle" style="color: var(--primary-dark); font-family: 'Parastoo'; margin-bottom: 30px; text-align: center;">راهنمای ارتباط با اساتید</h3>
+                
+                <div class="contact-guide">
+                    <div class="guide-item">
+                        <div class="guide-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>ساعات ملاقات</h4>
+                        <p>ساعات ملاقات با اساتید روزهای شنبه تا چهارشنبه از ساعت ۱۰ تا ۱۲ می‌باشد. لطفاً از قبل هماهنگ نمایید.</p>
+                    </div>
+                    
+                    <div class="guide-item">
+                        <div class="guide-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>ارسال ایمیل</h4>
+                        <p>برای ارتباط با اساتید می‌توانید از طریق ایمیل دانشگاه اقدام نمایید. پاسخگویی معمولاً طی ۲۴ تا ۴۸ ساعت انجام می‌شود.</p>
+                    </div>
+                    
+                    <div class="guide-item">
+                        <div class="guide-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h4>جلسات آنلاین</h4>
+                        <p>امکان برگزاری جلسات آنلاین از طریق سامانه ادوب کانکت برای رفع اشکال و مشاوره درسی فراهم می‌باشد.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <h3 class="footer-title">درباره سیستم</h3>
+                <p>سیستم مدیریت یکپارچه نیروهای مسلح با آخرین فناوری‌های روز دنیا طراحی شده است تا امکان مدیریت هوشمند و هماهنگ تمامی بخش‌ها را فراهم آورد.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><img src="img/03.png" style="color: #eee; width: 33px;"></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col footer-links">
+                <h3 class="footer-title">لینک‌های سریع</h3>
+                <ul>
+                    <li><a href="news.html"><i class="fas fa-chevron-left"></i> اخبار و اطلاعیه‌ها</a></li>
+                    <li><a href="upload.html"><i class="fas fa-chevron-left"></i> ارسال عکس</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col footer-contact">
+                <h3 class="footer-title">تماس با ما</h3>
+                <p><i class="fas fa-phone-alt"></i> تلفن: ۱۲۳۴۵-۰۲۱</p>
+                <p><i class="fas fa-envelope"></i> ایمیل: namalom@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> آدرس :</p>
+                <p><i class="fas fa-clock"></i> ساعت کاری: ۷:۳۰ تا ۱۵:۳۰</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p style="font-family: parastoo;">© 1404 - کلیه حقوق این سایت متعلق به مرکز علمی کاربردی شهدای مهندسی نزاجا - بروجرد میباشد</p>
+    <a href="#" class="footer-button">
+        <div class="footer-text">
+            <span>طراحی و توسعه توسط:</span>
+            <span class="developer-name">HAMED YEGANEH NIKO</span>
+        </div>
+        <i class="fas fa-code"></i>
+    </a>
+        </div>
+    </footer>
+    <div class="floating-support">
+    <div class="support-btn">
+        <i class="fas fa-headset"></i>
+    </div>
+    
+    <div class="support-container">
+        <div class="support-header">
+            <h3>LONEZAJA</h3>
+            <p> از طرق کیک روی اپ پیام رسان پشتیبانی ما می توانید ارتباط بگیرید با ما ! </p>
+        </div>
+        
+        <div class="support-body">
+            <div class="messengers">
+                <a href="https://ble.ir/your-channel" target="_blank" class="messenger-btn">
+                    <img src="bale-color.png" style="width: 50px;" >
+                    <span>بله</span>
+                </a>
+                
+                <a href="https://eitaa.com/your-channel" target="_blank" class="messenger-btn">
+                    <img src="eitaa-icon-colorful.png" style="width: 50px;" >
+                    <span>ایتا</span>
+                </a>
+
+            </div>
+            
+            <div class="support-slider">
+                <div class="slider-track">
+                   
+                    <div class="slider-item">
+                        <a href="https://eitaa.com/your-channel" target="_blank">
+                            <img src="eitaa-icon-colorful.png" style="width: 50px;" >
+                            <span>ایتا</span>
+                        </a>
+                    </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+<style>
+    /* استایل پشتیبانی شناور */
+.floating-support {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 9999;
+}
+
+.support-btn {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(26, 58, 111, 0.5);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.support-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(26, 58, 111, 0.7);
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(58, 110, 165, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0);
+    }
+}
+
+.support-container {
+    position: absolute;
+    bottom: 90px;
+    left: 0;
+    width: 300px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: none;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.support-container.active {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.support-header {
+    background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.support-header h3 {
+    font-family: 'Parastoo';
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.support-header p {
+    font-family: 'B Nazanin';
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.support-body {
+    padding: 20px;
+}
+
+.messengers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.messenger-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    font-family: 'B Nazanin';
+    text-align: center;
+}
+
+.messenger-btn:hover {
+    background: var(--secondary-blue);
+    color: white;
+    transform: translateY(-5px);
+}
+
+.messenger-btn i {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.messenger-btn span {
+    font-size: 0.85rem;
+}
+
+.support-slider {
+    background: var(--light-accent);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 15px;
+    padding: 5px 0;
+}
+
+.slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slider-item {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+    width: 80px;
+    text-align: center;
+}
+
+.slider-item a {
+    display: block;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.slider-item a:hover {
+    transform: scale(1.1);
+}
+
+.slider-item i {
+    font-size: 30px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.slider-item span {
+    font-family: 'B Nazanin';
+    font-size: 0.75rem;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .floating-support {
+        bottom: 20px;
+        left: 20px;
+    }
+    
+    .support-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+    
+    .support-container {
+        width: 280px;
+        left: -100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-support {
+        bottom: 15px;
+        left: 15px;
+    }
+    
+    .support-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 18px;
+    }
+    
+    .support-container {
+        width: 260px;
+        left: -110px;
+    }
+    
+    .messengers {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<script>
+    
+document.addEventListener('DOMContentLoaded', function() {
+    const supportBtn = document.querySelector('.support-btn');
+    const supportContainer = document.querySelector('.support-container');
+    
+    supportBtn.addEventListener('click', function() {
+        supportContainer.classList.toggle('active');
+    });
+    
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.floating-support')) {
+            supportContainer.classList.remove('active');
+        }
+    });
+    
+    const sliderTrack = document.querySelector('.slider-track');
+    let slideIndex = 0;
+    
+    function autoSlide() {
+        if (sliderTrack) {
+            slideIndex = (slideIndex + 1) % 5;
+            sliderTrack.scrollTo({
+                left: slideIndex * 95,
+                behavior: 'smooth'
+            });
+        }
+    }
+    
+    setInterval(autoSlide, 3000);
+});
+</script>
+    <script src="script.js"></script>
+<script>
+            
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navList = document.querySelector('.nav-list');
+            
+            hamburger.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navList.classList.toggle('active');
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 992) {
+                        hamburger.classList.remove('active');
+                    }
+                });
+            });
+        });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const professorCards = document.querySelectorAll('.professor-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                professorCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+</script>
+</body>
+</html>

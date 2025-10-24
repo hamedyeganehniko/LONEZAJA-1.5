@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اخبار | آموزشگاه علمی کاربردی بروجرد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* پالت رنگی اصلی */
+            --primary-light: #F8F9FA;
+            --primary-dark: #1A3A6F;
+            --secondary-blue: #3A6EA5;
+            --accent-silver: #C0C0C0;
+            --text-dark: #343A40;
+            --text-gray: #6C757D;
+            
+            /* رنگ‌های تکمیلی */
+            --light-accent: #E9ECEF;
+            --hover-blue: #2A56A0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --background-color: #f9f9f9;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            direction: rtl;
+        }
+        /* هدر ثابت بالا */
+        .main-header {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--accent-silver);
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .logo-text p {
+            font-family: 'B Nazanin';
+            font-size: 0.9rem;
+            color: var(--accent-silver);
+            margin-top: 3px;
+        }
+        
+        /* نوار خبری زیر هدر */
+        .news-ticker {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 10px 0;
+            position: fixed;
+            top: 80px;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 3px 10px var(--shadow-color);
+        }
+        
+        .ticker-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ticker-label {
+            background-color: var(--primary-dark);
+            padding: 15px 30px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-left: 15px;
+        }
+        
+        .ticker-content {
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        /* فوتر پیشرفته */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col {
+            margin-bottom: 30px;
+        }
+        
+        .footer-title {
+            color: var(--accent-silver);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-blue);
+        }
+        
+        .footer-about p {
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--accent-silver);
+            text-decoration: none;
+            font-family: 'B Nazanin';
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-left: 10px;
+            color: var(--secondary-blue);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-10px);
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+        }
+        
+        .footer-contact i {
+            margin-left: 10px;
+            color: var(--secondary-blue);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-silver);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-blue);
+            color: white;
+            transform: translateY(-5px) rotate(10deg);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+        }
+        /* Events Section */
+        .events-section {
+            padding: 2rem 0;
+            background-color: #f0f4f8;
+            margin: 2rem 0;
+        }
+
+        .events-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 1rem;
+            padding: 1rem 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .event-card {
+            flex: 0 0 85%;
+            scroll-snap-align: start;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-date {
+            background-color: var(--hover-blue);
+            color: white;
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .event-date .day {
+            font-size: 1.5rem;
+            display: block;
+        }
+
+        .event-date .month {
+            font-size: 0.9rem;
+            display: block;
+        }
+
+        .event-details {
+            padding: 1rem;
+        }
+
+        .event-details h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .event-details p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-details .location {
+            display: flex;
+            align-items: center;
+            color: var(--secondary-color);
+            font-size: 0.8rem;
+        }
+
+        .event-details .location i {
+            margin-left: 5px;
+        }
+        .forum-card, .event-card, .section-title {
+            animation: fadeIn 0.6s ease forwards;
+        }
+         /* Floating Particles Effect */
+         .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        /* Animation Effects */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .event-card, .section-title {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .forum-card:nth-child(2), .event-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .forum-card:nth-child(3), .event-card:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            border: 5px dashed #e74c3c;
+            border-radius: 100px;
+            width: 10px;
+            height: 15px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background:var(--dark-color);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-color);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+        :root {
+            --primary: #1a73e8;
+            --secondary: #0d47a1;
+            --accent: #0d47a1;
+            --light: #f5f9ff;
+            --dark: #1e3a8a;
+            --text: #333;
+        }
+        /* استایل‌های ریسپانسیو برای تبلت (حداکثر عرض 768px) */
+@media (max-width: 768px) {
+    /* تنظیمات هدر */
+    .main-header {
+        padding: 10px 0;
+    }
+    
+    .header-container {
+        width: 95%;
+    }
+    
+    .logo-text h1 {
+        font-size: 1.4rem;
+    }
+    
+    /* نوار خبری - حرکتش حفظ میشه */
+    .news-ticker {
+        top: 70px;
+        padding: 8px 0;
+    }
+    
+    .ticker-label {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+        margin-left: 10px;
+    }
+    
+    .ticker-content {
+        animation: ticker 20s linear infinite; /* سرعت حرکت رو کم کردم */
+    }
+    
+    /* بخش اطلاعیه‌ها */
+    .events-section {
+        margin-top: 120px;
+    }
+    
+    .events-slider {
+        width: 95% !important;
+        margin-right: 2.5% !important;
+    }
+    
+    .event-card {
+        flex: 0 0 90%;
+    }
+    
+    /* بخش اخبار */
+    .news-section {
+        margin: 40px auto;
+        padding: 0 3%;
+    }
+    
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .news-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+    
+    .news-img {
+        height: 180px;
+    }
+}
+
+/* استایل‌های ریسپانسیو برای موبایل (حداکثر عرض 480px) */
+@media (max-width: 480px) {
+    /* تنظیمات هدر */
+    .main-header {
+        padding: 8px 0;
+    }
+    
+    .logo {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .logo-img {
+        margin-left: 0;
+        margin-bottom: 5px;
+    }
+    
+    .logo-text h1 {
+        font-size: 1.2rem;
+        text-align: center;
+    }
+    
+    .logo-text p {
+        text-align: center;
+    }
+    
+    /* نوار خبری - حرکتش حفظ میشه اما متن کامل نمایش داده میشه */
+    .news-ticker {
+        top: 100px;
+        padding: 5px 0;
+    }
+    
+    .ticker-container {
+        flex-direction: row;
+        align-items: center;
+        overflow: hidden;
+    }
+    
+    .ticker-label {
+        padding: 5px 10px;
+        font-size: 0.8rem;
+        margin-left: 5px;
+        white-space: nowrap;
+    }
+    
+    .ticker-content {
+        animation: ticker 15s linear infinite; /* سرعت رو بازم کم کردم */
+    }
+    
+    /* بخش اطلاعیه‌ها */
+    .events-section {
+        margin-top: 130px;
+    }
+    
+    .section-title h2 {
+        font-size: 1.5rem;
+    }
+    
+    .events-slider {
+        width: 100% !important;
+        margin-right: 0 !important;
+        padding: 0 10px;
+    }
+    
+    .event-card {
+        flex: 0 0 85%;
+    }
+    
+    /* بخش اخبار */
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .section-header h2 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+    
+    .categories {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        justify-content: flex-start;
+    }
+    
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .news-card {
+        margin-bottom: 20px;
+    }
+}
+
+/* استایل‌های ریسپانسیو برای موبایل کوچک (حداکثر عرض 320px) */
+@media (max-width: 320px) {
+    /* نوار خبری */
+    .news-ticker {
+        top: 95px;
+    }
+    
+    .ticker-label {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+    }
+    
+    /* بخش اطلاعیه‌ها */
+    .event-details h3 {
+        font-size: 1rem;
+    }
+    
+    .event-details p {
+        font-size: 0.9rem;
+    }
+    
+    /* بخش اخبار */
+    .news-content h3 {
+        font-size: 1.1rem;
+    }
+    
+    .news-content p {
+        font-size: 0.9rem;
+    }
+}
+        /* استایل های خبر ها */
+         /* News Section */
+         .news-section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 5%;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 15px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            position: relative;
+        }
+        
+        .section-header h2::after {
+            content: "";
+            position: absolute;
+            bottom: -18px;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+        
+        .categories {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .category {
+            background: var(--light);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #ddd;
+        }
+        
+        .category.active, .category:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .news-img {
+            height: 220px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .news-date {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .news-content {
+            padding: 25px;
+        }
+        
+        .news-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .news-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+
+
+                :root {
+            --primary-light: #F8F9FA;
+            --primary-dark: #1A3A6F;
+            --secondary-blue: #3A6EA5;
+            --accent-silver: #C0C0C0;
+            --text-dark: #343A40;
+            --text-gray: #6C757D;
+            --light-accent: #E9ECEF;
+            --hover-blue: #3971d1;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            direction: rtl;
+        }
+        
+        body {
+            font-family: 'B Titr', 'B Nazanin', Tahoma, sans-serif;
+            font-family: parastoo;
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        .main-header {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--accent-silver);
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .logo-text p {
+            font-family: 'B Nazanin';
+            font-size: 0.9rem;
+            color: var(--accent-silver);
+            margin-top: 3px;
+        }
+        
+        .news-ticker {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 10px 0;
+            position: fixed;
+            top: 80px;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 3px 10px var(--shadow-color);
+        }
+        
+        .ticker-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ticker-label {
+            background-color: var(--primary-dark);
+            padding: 15px 30px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-left: 15px;
+        }
+        
+        .ticker-content {
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col {
+            margin-bottom: 30px;
+        }
+        
+        .footer-title {
+            color: var(--accent-silver);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-blue);
+        }
+        
+        .footer-about p {
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--accent-silver);
+            text-decoration: none;
+            font-family: 'B Nazanin';
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-left: 10px;
+            color: var(--secondary-blue);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-10px);
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+        }
+        
+        .footer-contact i {
+            margin-left: 10px;
+            color: var(--secondary-blue);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-silver);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-blue);
+            color: white;
+            transform: translateY(-5px) rotate(10deg);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+        }
+        
+        /* ریسپانسیو */
+        @media (max-width: 992px) {
+            .info-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .calendar-grid,
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs-header {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            border-radius: 100px;
+            width: 10px;
+            height: 15px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background:var(--primary-dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-blue);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-dark);
+        }
+        
+        @font-face {
+            font-family: Parastoo;
+            src: url('Parastoo-Bold.eot');
+            src: url('Parastoo-Bold.eot?#iefix') format('embedded-opentype'),
+                 url('Parastoo-Bold.woff') format('woff'),
+                 url('Parastoo-Bold.ttf') format('truetype');
+            font-weight: bold;
+        }
+.main-nav {
+    margin-right: auto;
+    position: relative;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 5px;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-family: 'B Nazanin';
+    font-size: 1rem;
+    display: block;
+    transition: all 0.3s;
+}
+
+.nav-link:hover {
+    background-color: var(--hover-blue);
+}
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: white;
+    min-width: 200px;
+    border-radius: 0px 0px 8px 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.nav-item:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.submenu li a {
+    color: var(--text-dark);
+    padding: 8px 20px;
+    display: block;
+    text-decoration: none;
+    font-family: 'B Nazanin';
+    transition: all 0.3s;
+}
+
+.submenu li a:hover {
+    background-color: var(--light-accent);
+    color: var(--primary-dark);
+    padding-right: 25px;
+}
+
+.hamburger {
+    display: none;
+    width: 30px;
+    height: 20px;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    z-index: 1001;
+}
+
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.3s;
+}
+
+/* استایل‌های ریسپانسیو برای منو */
+@media (max-width: 992px) {
+    .main-nav {
+        margin-right: 0;
+    }
+    
+    .nav-list {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: var(--primary-dark);
+        flex-direction: column;
+        padding: 100px 20px 20px;
+        transition: all 0.5s ease;
+        z-index: 1000;
+    }
+    
+    .nav-list.active {
+        right: 0;
+    }
+    
+    .nav-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .submenu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background-color: transparent;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        padding: 0;
+    }
+    
+    .nav-item:hover .submenu {
+        max-height: 500px;
+    }
+    
+    .submenu li a {
+        color: var(--accent-silver);
+        padding-right: 30px;
+    }
+    
+    .submenu li a:hover {
+        background-color: transparent;
+        color: white;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 480px) {
+    * {
+        font-size: 12px;
+    }
+    .nav-link {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+/* استایل‌های ریسپانسیو برای بخش اخبار */
+@media (max-width: 1200px) {
+    .news-section {
+        padding: 0 3%;
+    }
+    
+    .news-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 25px;
+    }
+}
+
+@media (max-width: 992px) {
+    .news-section {
+        margin: 50px auto;
+    }
+    
+    .section-header h2 {
+        font-size: 2rem;
+    }
+    
+    .news-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+    
+    .news-img {
+        height: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .news-section {
+        margin: 40px auto;
+        padding: 0 3%;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 30px;
+    }
+    
+    .section-header h2 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+    
+    .categories {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        justify-content: flex-start;
+    }
+    
+    .news-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    
+    .news-img {
+        height: 180px;
+    }
+    
+    .news-content {
+        padding: 20px;
+    }
+    
+    .news-content h3 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .news-section {
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+    
+    .section-header h2 {
+        font-size: 1.6rem;
+    }
+    
+    .section-header h2::after {
+        width: 60px;
+        height: 3px;
+        bottom: -15px;
+    }
+    
+    .news-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .news-card {
+        margin-bottom: 15px;
+    }
+    
+    .news-img {
+        height: 160px;
+    }
+    
+    .news-content {
+        padding: 15px;
+    }
+    
+    .news-content h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+    
+    .news-content p {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+    
+    .news-meta {
+        font-size: 0.85rem;
+    }
+    
+    .news-date {
+        font-size: 0.8rem;
+        padding: 4px 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .news-section {
+        margin: 25px auto;
+    }
+    
+    .section-header h2 {
+        font-size: 1.4rem;
+    }
+    
+    .category {
+        padding: 6px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .news-img {
+        height: 140px;
+    }
+    
+    .news-content h3 {
+        font-size: 1.1rem;
+    }
+    
+    .news-content p {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .news-section {
+        margin: 20px auto;
+        padding: 0 10px;
+    }
+    
+    .section-header h2 {
+        font-size: 1.3rem;
+    }
+    
+    .category {
+        padding: 5px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .news-img {
+        height: 130px;
+    }
+    
+    .news-content {
+        padding: 12px;
+    }
+    
+    .news-content h3 {
+        font-size: 1rem;
+    }
+    
+    .news-content p {
+        font-size: 0.8rem;
+    }
+    
+    .news-meta {
+        font-size: 0.8rem;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .news-date {
+        font-size: 0.75rem;
+        padding: 3px 10px;
+        top: 10px;
+        left: 10px;
+    }
+}
+
+    </style>
+    <style>
+        .footer-button {
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 11px 12px;
+            background: linear-gradient(135deg, #1A3A6F 0%, #3A6EA5 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            z-index: 1;
+        }
+        
+        .footer-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 114, 255, 0.4);
+            color: #fff;
+        }
+        
+        .footer-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1A3A6F 0%, #4facfe71 100%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+        
+        .footer-button:hover::before {
+            opacity: 1;
+        }
+        
+        .footer-button i {
+            margin-left: 10px;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .footer-button:hover i {
+            transform: translateX(5px) rotate(360deg);
+        }
+        
+        .footer-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+        
+        .developer-name {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 30px rgba(0, 114, 255, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+        }
+        
+        .footer-button {
+            animation: pulse 3s infinite ease-in-out;
+        }
+</style>
+    
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="img/logo-test-2.png" alt="لوگو سیستم" class="logo-img">
+                <div class="logo-text">
+                    <h1 style="font-family: parastoo;"> مرکز آموزش علمی کاربردی شهدای مهندسی نزاجا_بروجرد</h1>
+                    <p>مرکز علمی کاربردی بروجرد</p>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" style="margin-right: 250px;">
+    <ul class="nav-list">
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-home" style="font-size: 20px; padding-left: 5px;"></i> صفحه اصلی
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-info-circle" style="font-size: 20px; padding-left: 5px;"></i> درباره مرکز
+            </a>
+            <ul class="submenu">
+                <li><a href="aboutus.html"><i class="fas fa-history"></i> تاریخچه و معرفی</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-bullseye"></i> اهداف و ماموریت‌ها</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-file-alt"></i> اساسنامه و مقررات</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-phone"></i> تماس با ما</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-graduation-cap" style="font-size: 20px; padding-left: 5px;"></i> رشته‌های تحصیلی
+            </a>
+            <ul class="submenu">
+                <li><a href="#"><i class="fas fa-laptop-code"></i> مهندسی فناوری اطلاعات</a></li>
+                <li><a href="#"><i class="fas fa-desktop"></i> مهندسی کامپیوتر</a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i> مدیریت کسب و کار</a></li>
+                <li><a href="#"><i class="fas fa-calculator"></i> حسابداری</a></li>
+                <li><a href="#"><i class="fas fa-cogs"></i> رشته‌های فنی و مهندسی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-book" style="font-size: 20px; padding-left: 5px;"></i> امور آموزشی
+            </a>
+            <ul class="submenu">
+                <li><a href="datelearning.html"><i class="fas fa-calendar-alt"></i> تقویم آموزشی</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-clock"></i> برنامه کلاسی</a></li>
+                <li><a href="samaneAsatid.html"><i class="fas fa-user-tie"></i> اساتید و مدرسان</a></li>
+                <li><a href="darsi.html"><i class="fas fa-chart-bar"></i> اعلام نمرات</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-clipboard-list"></i> مقررات آموزشی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-users" style="font-size: 20px; padding-left: 5px;"></i> امور دانشجویی
+            </a>
+            <ul class="submenu">
+                <li><a href="aboutus.html"><i class="fas fa-user-plus"></i> ثبت نام و پذیرش</a></li>
+                <li><a href="aboutus.css"><i class="fas fa-clipboard-check"></i> شرایط و ضوابط</a></li>
+                <li><a href="workshop.html"><i class="fas fa-palette"></i> فعالیت‌های فرهنگی</a></li>
+                <li><a href="manabeketab.html"><i class="fas fa-hand-holding-usd"></i> بورسیه و کمک‌هزینه</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-hands-helping"></i> پشتیبانی دانشجویی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-newspaper" style="font-size: 20px; padding-left: 5px;"></i> اخبار و رویدادها
+            </a>
+            <ul class="submenu">
+                <li><a href="news.html"><i class="fas fa-bullhorn"></i> اخبار مرکز</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-flask"></i> رویدادهای علمی</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-microphone"></i> همایش‌ها و سمینارها</a></li>
+                <li><a href="#"><i class="fas fa-briefcase"></i> فرصت‌های شغلی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-laptop" style="font-size: 20px; padding-left: 5px;"></i> خدمات الکترونیک
+            </a>
+            <ul class="submenu">
+                <li><a href="samaneomurdaneshjooii.html"><i class="fas fa-graduation-cap"></i> سامانه آموزشی</a></li>
+                <li><a href="samaneAsatid.html"><i class="fas fa-chalkboard-teacher"></i> پورتال اساتید</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-file-signature"></i> درخواست‌های اداری</a></li>
+                <li><a href="manabeketab.html"><i class="fas fa-book-open"></i> آرشیو منابع آموزشی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-search" style="font-size: 20px; padding-left: 5px;"></i> پژوهش و فناوری
+            </a>
+            <ul class="submenu">
+                <li><a href="#"><i class="fas fa-file-contract"></i> پایان‌نامه‌ها</a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> مقالات و تحقیقات</a></li>
+                <li><a href="#"><i class="fas fa-trophy"></i> دستاوردهای پژوهشی</a></li>
+                <li><a href="#"><i class="fas fa-lightbulb"></i> کارآفرینی و نوآوری</a></li>
+            </ul>
+        </li>
+    </ul>
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+    </header>
+    
+    <div class="news-ticker">
+        <div class="ticker-container">
+            <div class="ticker-label" style="font-family: parastoo;">اخبار فوری</div>
+            <div class="ticker-content" style="font-family: parastoo;">
+                |  متن برای حالت زیرنویس در اینجا قرار میگیرد برای مدیریت میتوانید متن را جایگزین همین متن بکنید | متن برای حالت زیرنویس در اینجا قرار میگیرد برای مدیریت میتوانید متن را جایگزین همین متن بکنید |  متن برای حالت زیرنویس در اینجا قرار میگیرد برای مدیریت میتوانید متن را جایگزین همین متن بکنید |  متن برای حالت زیرنویس در اینجا قرار میگیرد برای مدیریت میتوانید متن را جایگزین همین متن بکنید |  متن برای حالت زیرنویس در اینجا قرار میگیرد برای مدیریت میتوانید متن را جایگزین همین متن بکنید |
+            </div>
+        </div>
+    </div>
+    <!--محتوای اصلی 2 بخش خبر ها -->
+    <section class="news-section" style="margin-top: 250px;">
+        <div class="section-header">
+            <h2>آخرین اخبار</h2>
+        </div>
+        
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-img" style="background-image: url('vizheh+.jpg');">
+                    <div class="news-date"> your date </div>
+                </div>
+                <div class="news-content">
+                    <h3> مبرگزاری نشست تبیین اندیشه‌های امام خمینی(ره) در دانشگاه جامع علمی کاربردی لرستان</h3>
+                    <p>به مناسبت بزرگداشت سالگرد ارتحال ملکوتی بنیان‌گذار کبیر انقلاب اسلامی ایران، با حضور رئیس دفاتر نهاد نمایندگی مقام معظم رهبری در دانشگاه‌های لرستان....</p>
+                    <div class="news-meta">
+                        <span><i class="fas fa-arrow-right"></i><a href="news-2.html" style="text-decoration: none;"> مشاهده کامل </a></span>
+                        <!--<span><i class="fas fa-eye"></i> ۲۴۵ بازدید</span>-->
+                    </div>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-img" style="background-image: url('image\ \(1\).jpg');">
+                    <div class="news-date"> your date </div>
+                </div>
+                <div class="news-content">
+                    <h3> راه اندازی سه مرکز علمی کاربردی در استان لرستان  </h3>
+                    <p>  رئیس دانشگاه جامع علمی‌کاربردی لرستان از راه اندازی سه مرکز مدیریت مهارت آموزی و مشاوره شغلی ....</p>
+                    <div class="news-meta">
+                        <span><i class="fas fa-arrow-right"></i><a href="news-1.html" style="text-decoration: none;"> مشاهده کامل</a> </span>
+                        <!--<span><i class="fas fa-eye"></i> ۲۴۵ بازدید</span>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <h3 class="footer-title">درباره سیستم</h3>
+                <p>سیستم مدیریت یکپارچه نیروهای مسلح با آخرین فناوری‌های روز دنیا طراحی شده است تا امکان مدیریت هوشمند و هماهنگ تمامی بخش‌ها را فراهم آورد.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><img src="img/03.png" style="color: #eee; width: 33px;"></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col footer-links">
+                <h3 class="footer-title">لینک‌های سریع</h3>
+                <ul>
+                    <li><a href="news.html"><i class="fas fa-chevron-left"></i> اخبار و اطلاعیه‌ها</a></li>
+                    <li><a href="upload.html"><i class="fas fa-chevron-left"></i> ارسال عکس</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col footer-contact">
+                <h3 class="footer-title">تماس با ما</h3>
+                <p><i class="fas fa-phone-alt"></i> تلفن: ۱۲۳۴۵-۰۲۱</p>
+                <p><i class="fas fa-envelope"></i> ایمیل: namalom@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> آدرس :</p>
+                <p><i class="fas fa-clock"></i> ساعت کاری: ۷:۳۰ تا ۱۵:۳۰</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p style="font-family: parastoo;">© 1404 - کلیه حقوق این سایت متعلق به مرکز علمی کاربردی شهدای مهندسی نزاجا - بروجرد میباشد</p>
+    <a href="#" class="footer-button">
+        <div class="footer-text">
+            <span>طراحی و توسعه توسط:</span>
+            <span class="developer-name">HAMED YEGANEH NIKO</span>
+        </div>
+        <i class="fas fa-code"></i>
+    </a>
+        </div>
+    </footer>
+    <div class="floating-support">
+    <div class="support-btn">
+        <i class="fas fa-headset"></i>
+    </div>
+    
+    <div class="support-container">
+        <div class="support-header">
+            <h3>LONEZAJA</h3>
+            <p> از طرق کیک روی اپ پیام رسان پشتیبانی ما می توانید ارتباط بگیرید با ما ! </p>
+        </div>
+        
+        <div class="support-body">
+            <div class="messengers">
+                <a href="https://ble.ir/your-channel" target="_blank" class="messenger-btn">
+                    <img src="bale-color.png" style="width: 50px;" >
+                    <span>بله</span>
+                </a>
+                
+                <a href="https://eitaa.com/your-channel" target="_blank" class="messenger-btn">
+                    <img src="eitaa-icon-colorful.png" style="width: 50px;" >
+                    <span>ایتا</span>
+                </a>
+
+            </div>
+            
+            <div class="support-slider">
+                <div class="slider-track">
+                   
+                    <div class="slider-item">
+                        <a href="https://eitaa.com/your-channel" target="_blank">
+                            <img src="eitaa-icon-colorful.png" style="width: 50px;" >
+                            <span>ایتا</span>
+                        </a>
+                    </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+<style>
+    /* استایل پشتیبانی شناور */
+.floating-support {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 9999;
+}
+
+.support-btn {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(26, 58, 111, 0.5);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.support-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(26, 58, 111, 0.7);
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(58, 110, 165, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0);
+    }
+}
+
+.support-container {
+    position: absolute;
+    bottom: 90px;
+    left: 0;
+    width: 300px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: none;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.support-container.active {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.support-header {
+    background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.support-header h3 {
+    font-family: 'Parastoo';
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.support-header p {
+    font-family: 'B Nazanin';
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.support-body {
+    padding: 20px;
+}
+
+.messengers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.messenger-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    font-family: 'B Nazanin';
+    text-align: center;
+}
+
+.messenger-btn:hover {
+    background: var(--secondary-blue);
+    color: white;
+    transform: translateY(-5px);
+}
+
+.messenger-btn i {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.messenger-btn span {
+    font-size: 0.85rem;
+}
+
+.support-slider {
+    background: var(--light-accent);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 15px;
+    padding: 5px 0;
+}
+
+.slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slider-item {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+    width: 80px;
+    text-align: center;
+}
+
+.slider-item a {
+    display: block;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.slider-item a:hover {
+    transform: scale(1.1);
+}
+
+.slider-item i {
+    font-size: 30px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.slider-item span {
+    font-family: 'B Nazanin';
+    font-size: 0.75rem;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .floating-support {
+        bottom: 20px;
+        left: 20px;
+    }
+    
+    .support-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+    
+    .support-container {
+        width: 280px;
+        left: -100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-support {
+        bottom: 15px;
+        left: 15px;
+    }
+    
+    .support-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 18px;
+    }
+    
+    .support-container {
+        width: 260px;
+        left: -110px;
+    }
+    
+    .messengers {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<script>
+    
+document.addEventListener('DOMContentLoaded', function() {
+    const supportBtn = document.querySelector('.support-btn');
+    const supportContainer = document.querySelector('.support-container');
+    
+    supportBtn.addEventListener('click', function() {
+        supportContainer.classList.toggle('active');
+    });
+    
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.floating-support')) {
+            supportContainer.classList.remove('active');
+        }
+    });
+    
+    const sliderTrack = document.querySelector('.slider-track');
+    let slideIndex = 0;
+    
+    function autoSlide() {
+        if (sliderTrack) {
+            slideIndex = (slideIndex + 1) % 5;
+            sliderTrack.scrollTo({
+                left: slideIndex * 95,
+                behavior: 'smooth'
+            });
+        }
+    }
+    
+    setInterval(autoSlide, 3000);
+});
+</script>
+    <script src="script.js"></script>
+<script>
+            
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navList = document.querySelector('.nav-list');
+            
+            hamburger.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navList.classList.toggle('active');
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 992) {
+                        hamburger.classList.remove('active');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

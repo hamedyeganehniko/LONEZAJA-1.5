@@ -1,0 +1,1145 @@
+        :root {
+            --primary-light: #F8F9FA;
+            --primary-dark: #1A3A6F;
+            --secondary-blue: #3A6EA5;
+            --accent-silver: #C0C0C0;
+            --text-dark: #343A40;
+            --text-gray: #6C757D;
+            --light-accent: #E9ECEF;
+            --hover-blue: #3971d1;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            direction: rtl;
+        }
+        
+        body {
+            font-family: 'B Titr', 'B Nazanin', Tahoma, sans-serif;
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        .main-header {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--accent-silver);
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .logo-text p {
+            font-family: 'B Nazanin';
+            font-size: 0.9rem;
+            color: var(--accent-silver);
+            margin-top: 3px;
+        }
+        
+        .news-ticker {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 10px 0;
+            position: fixed;
+            top: 80px;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 3px 10px var(--shadow-color);
+        }
+        
+        .ticker-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ticker-label {
+            background-color: var(--primary-dark);
+            padding: 15px 30px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-left: 15px;
+        }
+        
+        .ticker-content {
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col {
+            margin-bottom: 30px;
+        }
+        
+        .footer-title {
+            color: var(--accent-silver);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-blue);
+        }
+        
+        .footer-about p {
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--accent-silver);
+            text-decoration: none;
+            font-family: 'B Nazanin';
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-left: 10px;
+            color: var(--secondary-blue);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-10px);
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+        }
+        
+        .footer-contact i {
+            margin-left: 10px;
+            color: var(--secondary-blue);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-silver);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-blue);
+            color: white;
+            transform: translateY(-5px) rotate(10deg);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+        }
+        
+        /* ریسپانسیو */
+        @media (max-width: 992px) {
+            .info-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .calendar-grid,
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs-header {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            border-radius: 100px;
+            width: 10px;
+            height: 15px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background:var(--primary-dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-blue);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-dark);
+        }
+        
+        @font-face {
+            font-family: Parastoo;
+            src: url('Parastoo-Bold.eot');
+            src: url('Parastoo-Bold.eot?#iefix') format('embedded-opentype'),
+                 url('Parastoo-Bold.woff') format('woff'),
+                 url('Parastoo-Bold.ttf') format('truetype');
+            font-weight: bold;
+        }
+.main-nav {
+    margin-right: auto;
+    position: relative;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 5px;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-family: 'B Nazanin';
+    font-size: 1rem;
+    display: block;
+    transition: all 0.3s;
+}
+
+.nav-link:hover {
+    background-color: var(--hover-blue);
+}
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: white;
+    min-width: 200px;
+    border-radius: 0px 0px 8px 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.nav-item:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.submenu li a {
+    color: var(--text-dark);
+    padding: 8px 20px;
+    display: block;
+    text-decoration: none;
+    font-family: 'B Nazanin';
+    transition: all 0.3s;
+}
+
+.submenu li a:hover {
+    background-color: var(--light-accent);
+    color: var(--primary-dark);
+    padding-right: 25px;
+}
+
+.hamburger {
+    display: none;
+    width: 30px;
+    height: 20px;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    z-index: 1001;
+}
+
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.3s;
+}
+
+/* استایل‌های ریسپانسیو برای منو */
+@media (max-width: 992px) {
+    .main-nav {
+        margin-right: 0;
+    }
+    
+    .nav-list {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: var(--primary-dark);
+        flex-direction: column;
+        padding: 100px 20px 20px;
+        transition: all 0.5s ease;
+        z-index: 1000;
+    }
+    
+    .nav-list.active {
+        right: 0;
+    }
+    
+    .nav-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .submenu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background-color: transparent;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        padding: 0;
+    }
+    
+    .nav-item:hover .submenu {
+        max-height: 500px;
+    }
+    
+    .submenu li a {
+        color: var(--accent-silver);
+        padding-right: 30px;
+    }
+    
+    .submenu li a:hover {
+        background-color: transparent;
+        color: white;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 480px) {
+    * {
+        font-size: 12px;
+    }
+    .nav-link {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+
+
+
+
+
+
+
+        :root {
+            /* پالت رنگی اصلی */
+            --primary-light: #F8F9FA;
+            --primary-dark: #1A3A6F;
+            --secondary-blue: #3A6EA5;
+            --accent-silver: #C0C0C0;
+            --text-dark: #343A40;
+            --text-gray: #6C757D;
+            --light-accent: #E9ECEF;
+            --hover-blue: #3971d1;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --success-green: #28a745;
+            --contact-teal: #20c997;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'B Titr', 'B Nazanin', Tahoma, sans-serif;
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        /* استایل‌های اصلی صفحه */
+        .contact-main {
+            padding: 40px 0;
+            min-height: calc(100vh - 300px);
+        }
+        
+        .dashboard {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            color: var(--primary-dark);
+            font-size: 2rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+            text-align: center;
+            font-family: 'Parastoo';
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--contact-teal), transparent);
+        }
+        
+        /* بخش معرفی دانشگاه */
+        .university-intro {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-blue) 100%);
+            border-radius: 16px;
+            padding: 50px;
+            color: white;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(26, 58, 111, 0.2);
+        }
+        
+        .university-intro::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+        
+        .intro-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .intro-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-family: 'Parastoo';
+        }
+        
+        .intro-desc {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-family: 'B Nazanin';
+            opacity: 0.9;
+            line-height: 1.9;
+        }
+        
+        .intro-stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .intro-stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-family: 'Parastoo';
+            background: linear-gradient(90deg, #fff, var(--accent-silver));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-family: 'B Nazanin';
+        }
+        
+        /* اسلایدر اساتید */
+        .professors-section {
+            margin: 60px 0;
+        }
+        
+        .professors-slider {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .professors-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 25px;
+            padding: 20px 10px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .professors-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .professor-card {
+            flex: 0 0 300px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px var(--shadow-color);
+            transition: all 0.4s ease;
+        }
+        
+        .professor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(32, 201, 151, 0.2);
+        }
+        
+        .professor-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .professor-content {
+            padding: 20px;
+        }
+        
+        .professor-name {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--primary-dark);
+            font-family: 'Parastoo';
+        }
+        
+        .professor-title {
+            color: var(--contact-teal);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-family: 'B Nazanin';
+        }
+        
+        .professor-desc {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-family: 'B Nazanin';
+        }
+        
+        .professor-contact {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .contact-link {
+            width: 35px;
+            height: 35px;
+            background: var(--light-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+            transition: all 0.3s;
+        }
+        
+        .contact-link:hover {
+            background: var(--contact-teal);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .slider-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary-dark);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .slider-btn:hover {
+            background: var(--contact-teal);
+            transform: scale(1.1);
+        }
+        
+        /* بخش دروس دانشگاه */
+        .courses-section {
+            margin: 60px 0;
+        }
+        
+        .courses-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .courses-search {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+        }
+        
+        .courses-search input {
+            width: 100%;
+            padding: 12px 45px 12px 20px;
+            border: 2px solid var(--light-accent);
+            border-radius: 30px;
+            font-family: 'B Nazanin';
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .courses-search input:focus {
+            border-color: var(--contact-teal);
+            box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.2);
+            outline: none;
+        }
+        
+        .courses-search i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-gray);
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transition: all 0.4s ease;
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(32, 201, 151, 0.2);
+        }
+        
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--contact-teal);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            z-index: 2;
+            font-family: 'B Nazanin';
+        }
+        
+        .course-image {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .course-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            font-family: 'Parastoo';
+        }
+        
+        .course-desc {
+            color: var(--text-gray);
+            margin-bottom: 15px;
+            line-height: 1.7;
+            font-family: 'B Nazanin';
+            flex-grow: 1;
+        }
+        
+        .course-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        
+        .course-credits {
+            font-size: 1rem;
+            color: var(--primary-dark);
+            font-family: 'Parastoo';
+        }
+        
+        .course-link {
+            color: var(--contact-teal);
+            text-decoration: none;
+            font-family: 'B Nazanin';
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .course-link:hover {
+            color: var(--hover-blue);
+            transform: translateX(-5px);
+        }
+        
+        .course-link i {
+            margin-right: 5px;
+        }
+        
+        /* بخش اهداف و ماموریت */
+        .mission-section {
+            margin: 60px 0;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        
+        .mission-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--light-accent);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+        
+        .mission-tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            font-family: 'B Nazanin';
+            font-size: 1rem;
+            color: var(--text-gray);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .mission-tab.active {
+            color: var(--primary-dark);
+            border-bottom-color: var(--contact-teal);
+        }
+        
+        .mission-content {
+            display: none;
+        }
+        
+        .mission-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .mission-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .mission-item {
+            background: var(--primary-light);
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s;
+            border-left: 4px solid var(--contact-teal);
+        }
+        
+        .mission-item:hover {
+            background: white;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            transform: translateY(-5px);
+        }
+        
+        .mission-icon {
+            font-size: 2.2rem;
+            color: var(--contact-teal);
+            margin-bottom: 15px;
+        }
+        
+        .mission-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            font-family: 'Parastoo';
+        }
+        
+        .mission-desc {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-family: 'B Nazanin';
+        }
+        
+        /* بخش تماس با ما */
+        .contact-section {
+            margin: 60px 0;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-info {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light-accent);
+            color: var(--contact-teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--primary-dark);
+            font-family: 'Parastoo';
+        }
+        
+        .contact-details p {
+            color: var(--text-gray);
+            font-family: 'B Nazanin';
+        }
+        
+        .contact-form {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'B Nazanin';
+            color: var(--text-dark);
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-accent);
+            border-radius: 8px;
+            font-family: 'B Nazanin';
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--contact-teal);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(32, 201, 151, 0.2);
+        }
+        
+        .form-submit {
+            background: var(--contact-teal);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-family: 'B Nazanin';
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .form-submit:hover {
+            background: #199d7a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(32, 201, 151, 0.3);
+        }
+        
+        /* نقشه */
+        .map-container {
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            margin-top: 30px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* ریسپانسیو */
+        @media (max-width: 992px) {
+            .courses-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .mission-list {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .university-intro {
+                padding: 30px 20px;
+            }
+            
+            .intro-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .courses-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .courses-search {
+                max-width: 100%;
+            }
+            
+            .intro-stats {
+                gap: 25px;
+            }
+            
+            .stat-number {
+                font-size: 2.2rem;
+            }
+            
+            .mission-section {
+                padding: 25px;
+            }
+            
+            .professor-card {
+                flex: 0 0 280px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .course-card, .professor-card {
+                margin-bottom: 20px;
+            }
+            
+            .mission-tab {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .intro-title {
+                font-size: 1.8rem;
+            }
+            
+            .intro-desc {
+                font-size: 1rem;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .stat-label {
+                font-size: 0.9rem;
+            }
+        }

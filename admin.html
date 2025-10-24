@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت آپلودها</title>
+    <style>
+        /* فوتر پیشرفته */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col {
+            margin-bottom: 30px;
+        }
+        
+        .footer-title {
+            color: var(--accent-silver);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-blue);
+        }
+        
+        .footer-about p {
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--accent-silver);
+            text-decoration: none;
+            font-family: 'B Nazanin';
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-left: 10px;
+            color: var(--secondary-blue);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-10px);
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+        }
+        
+        .footer-contact i {
+            margin-left: 10px;
+            color: var(--secondary-blue);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-silver);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-blue);
+            color: white;
+            transform: translateY(-5px) rotate(10deg);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+        }
+        :root {
+            /* پالت رنگی اصلی */
+            --primary-light: #F8F9FA;
+            --primary-dark: #1A3A6F;
+            --secondary-blue: #3A6EA5;
+            --accent-silver: #C0C0C0;
+            --text-dark: #343A40;
+            --text-gray: #6C757D;
+            
+            /* رنگ‌های تکمیلی */
+            --light-accent: #E9ECEF;
+            --hover-blue: #2A56A0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --background-color: #f9f9f9;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            direction: rtl;
+        }
+    </style>
+    <style>
+        /* هدر ثابت بالا */
+        .main-header {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--accent-silver);
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .logo-text p {
+            font-family: 'B Nazanin';
+            font-size: 0.9rem;
+            color: var(--accent-silver);
+            margin-top: 3px;
+        }
+        
+        /* نوار خبری زیر هدر */
+        .news-ticker {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 10px 0;
+            position: fixed;
+            top: 80px;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 3px 10px var(--shadow-color);
+        }
+        
+        .ticker-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ticker-label {
+            background-color: var(--primary-dark);
+            padding: 15px 30px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-left: 15px;
+        }
+        
+        .ticker-content {
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        </style>
+        <style>
+.admin-dashboard {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.dashboard-title {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 40px;
+    font-size: 32px;
+    font-weight: 600;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: titleGradient 8s ease infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes titleGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.filter-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.filter-group label {
+    font-weight: 600;
+    color: #34495e;
+}
+
+.filter-select, .search-input {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s;
+    min-width: 200px;
+}
+
+.filter-select:focus, .search-input:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.search-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-input {
+    padding-right: 40px;
+    width: 300px;
+}
+
+.search-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: -35px;
+    z-index: 2;
+    color: #7f8c8d;
+    transition: all 0.3s;
+}
+
+.search-btn:hover {
+    color: #3498db;
+    transform: scale(1.1);
+}
+
+.folders-container {
+    display: flex;
+    gap: 30px;
+}
+
+.category-folders {
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.category-folder {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid #eee;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.category-folder:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-color: #3498db;
+}
+
+.category-folder.active {
+    background: #3498db;
+    color: white;
+}
+
+.category-folder.active .folder-icon {
+    color: white;
+}
+
+.folder-icon {
+    color: #3498db;
+    transition: all 0.3s;
+}
+
+.folder-name {
+    font-weight: 600;
+}
+
+.uploads-container {
+    flex: 1;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
+}
+
+.uploads-scroll {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    max-height: 600px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.upload-item {
+    background: #f8f9fa;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.upload-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.upload-image {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+
+.upload-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.5s;
+}
+
+.upload-item:hover .upload-image img {
+    transform: scale(1.05);
+}
+
+.image-overlay {
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 15px;
+    transition: all 0.3s;
+}
+
+.upload-item:hover .image-overlay {
+    bottom: 0;
+}
+
+.user-name {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+}
+
+.user-phone {
+    margin: 0;
+    font-size: 14px;
+    color: #ecf0f1;
+}
+
+.upload-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: white;
+}
+
+.upload-date {
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    padding: 5px;
+    transition: all 0.3s;
+    border-radius: 50%;
+}
+
+.delete-btn:hover {
+    background: #f5e8e7;
+    transform: rotate(15deg);
+}
+</style>
+<style>
+    /* استایل‌های لودر */
+    .luxury-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #0a1f44 0%, #1a3a8f 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+    }
+    
+    .loader-content {
+        width: 400px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .loader-content::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.05) 100%);
+        animation: shine 3s infinite;
+    }
+    
+    @keyframes shine {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+    
+    .loader-logo {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+    
+    .loader-logo img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        border-radius: 50%;
+        z-index: 2;
+        animation: pulse 2s infinite alternate;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 0.9; }
+        100% { transform: scale(1.05); opacity: 1; }
+    }
+    
+    .loader-logo::before {
+        content: '';
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border: 2px dashed rgba(79, 172, 254, 0.6);
+        border-radius: 50%;
+        animation: spin 10s linear infinite;
+    }
+    
+    .loader-logo::after {
+        content: '';
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        border: 2px dashed rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        animation: spinReverse 15s linear infinite;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    @keyframes spinReverse {
+        0% { transform: rotate(360deg); }
+        100% { transform: rotate(0deg); }
+    }
+    
+    .loader-text {
+        text-align: center;
+        margin-bottom: 40px;
+        color: white;
+    }
+    
+    .loader-text h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        background: linear-gradient(to right, #4facfe, #00f2fe);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .loader-text p {
+        font-size: 14px;
+        font-weight: 300;
+        opacity: 0.8;
+    }
+    
+    .loader-progress {
+        width: 100%;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        margin-bottom: 30px;
+        overflow: hidden;
+    }
+    
+    .loader-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(to right, #4facfe, #00f2fe);
+        border-radius: 10px;
+        transition: width 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .loader-bar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        animation: progressShine 2s infinite;
+    }
+    
+    @keyframes progressShine {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+    
+    .loader-animation {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+    
+    .loader-dots {
+        display: flex;
+        gap: 15px;
+    }
+    
+    .loader-dot {
+        width: 15px;
+        height: 15px;
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        border-radius: 50%;
+        animation: bounce 1.5s infinite ease-in-out;
+    }
+    
+    .loader-dot:nth-child(1) { animation-delay: 0s; }
+    .loader-dot:nth-child(2) { animation-delay: 0.2s; }
+    .loader-dot:nth-child(3) { animation-delay: 0.4s; }
+    .loader-dot:nth-child(4) { animation-delay: 0.6s; }
+    
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    .loader-status {
+        color: white;
+        font-size: 12px;
+        opacity: 0.7;
+        text-align: center;
+        margin-top: 20px;
+    }
+    
+    .loader-particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+    
+    .loader-particle {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 50%;
+        animation: float linear infinite;
+    }
+    
+    @keyframes float {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+    }
+
+    /* بقیه استایل‌های موجود شما... */
+    /* ... */
+    /* استایل‌های ریسپانسیو برای پنل مدیریت */
+
+/* تبلت (حداکثر عرض 768px) */
+@media (max-width: 768px) {
+    /* تنظیمات هدر و تایکر */
+    .main-header {
+        padding: 10px 0;
+    }
+    
+    .logo-text h1 {
+        font-size: 1.4rem;
+    }
+    
+    .news-ticker {
+        top: 70px;
+        padding: 8px 0;
+    }
+    
+    .ticker-content {
+        animation: ticker 40s linear infinite; /* سرعت کمتر */
+    }
+    
+    /* پنل مدیریت */
+    .admin-dashboard {
+        margin-top: 140px;
+        padding: 20px;
+    }
+    
+    .dashboard-title {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+    
+    .filter-section {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    .filter-group, .search-group {
+        width: 100%;
+    }
+    
+    .search-input {
+        width: 100%;
+    }
+    
+    .folders-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .category-folders {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+    
+    .category-folder {
+        min-width: 150px;
+    }
+    
+    .uploads-scroll {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        max-height: none;
+    }
+}
+
+/* موبایل متوسط (حداکثر عرض 480px) */
+@media (max-width: 480px) {
+    /* تنظیمات هدر و تایکر */
+    .logo-text h1 {
+        font-size: 1.1rem;
+    }
+    
+    .logo-text p {
+        font-size: 0.8rem;
+    }
+    
+    .news-ticker {
+        top: 100px;
+    }
+    
+    .ticker-label {
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+    
+    /* پنل مدیریت */
+    .admin-dashboard {
+        margin-top: 130px;
+        padding: 15px;
+    }
+    
+    .dashboard-title {
+        font-size: 24px;
+    }
+    
+    .filter-select, .search-input {
+        min-width: 150px;
+        font-size: 13px;
+    }
+    
+    .category-folder {
+        padding: 15px;
+    }
+    
+    .folder-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .uploads-scroll {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+    
+    .upload-image {
+        height: 150px;
+    }
+    
+    /* فوتر */
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .footer-title {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+}
+
+/* موبایل کوچک (حداکثر عرض 320px) */
+@media (max-width: 320px) {
+    /* پنل مدیریت */
+    .admin-dashboard {
+        margin-top: 120px;
+    }
+    
+    .dashboard-title {
+        font-size: 22px;
+    }
+    
+    .filter-section {
+        padding: 10px;
+    }
+    
+    .filter-group label {
+        font-size: 14px;
+    }
+    
+    .category-folder {
+        min-width: 130px;
+        padding: 10px;
+    }
+    
+    .folder-name {
+        font-size: 14px;
+    }
+    
+    .uploads-scroll {
+        grid-template-columns: 1fr;
+    }
+    
+    /* لودر */
+    .loader-content {
+        width: 300px;
+        height: 400px;
+        padding: 20px;
+    }
+    
+    .loader-logo {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .loader-logo img {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .loader-text h2 {
+        font-size: 20px;
+    }
+}
+
+/* استایل‌های خاص برای لودر در دستگاه‌های کوچک */
+@media (max-width: 480px) {
+    .luxury-loader {
+        padding: 0 15px;
+    }
+    
+    .loader-content {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+        padding: 30px 20px;
+    }
+    
+    .loader-logo {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 20px;
+    }
+    
+    .loader-logo img {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .loader-text h2 {
+        font-size: 20px;
+    }
+    
+    .loader-text p {
+        font-size: 13px;
+    }
+    
+    .loader-dots {
+        gap: 10px;
+    }
+    
+    .loader-dot {
+        width: 12px;
+        height: 12px;
+    }
+}
+</style>
+<style>
+        .footer-button {
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 11px 12px;
+            background: linear-gradient(135deg, #1A3A6F 0%, #3A6EA5 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            z-index: 1;
+        }
+        
+        .footer-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 114, 255, 0.4);
+            color: #fff;
+        }
+        
+        .footer-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1A3A6F 0%, #4facfe71 100%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+        
+        .footer-button:hover::before {
+            opacity: 1;
+        }
+        
+        .footer-button i {
+            margin-left: 10px;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .footer-button:hover i {
+            transform: translateX(5px) rotate(360deg);
+        }
+        
+        .footer-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+        
+        .developer-name {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 30px rgba(0, 114, 255, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+        }
+        
+        .footer-button {
+            animation: pulse 3s infinite ease-in-out;
+        }
+</style>
+</head>
+<body>
+     <!-- لودر لاکچری -->
+     <div class="luxury-loader" id="luxuryLoader">
+        <div class="loader-content">
+            <div class="loader-particles" id="loaderParticles"></div>
+            
+            <div class="loader-logo">
+                <img src="img/logo-test-2.png" alt="لوگو مرکز">
+            </div>
+            
+            <div class="loader-text">
+                <h2>پنل مدیریت در حال بارگذاری</h2>
+                <p>لطفاً چند لحظه صبر کنید...</p>
+            </div>
+            
+            <div class="loader-progress">
+                <div class="loader-bar" id="loaderBar"></div>
+            </div>
+            
+            <div class="loader-animation">
+                <div class="loader-dots">
+                    <div class="loader-dot"></div>
+                    <div class="loader-dot"></div>
+                    <div class="loader-dot"></div>
+                    <div class="loader-dot"></div>
+                </div>
+            </div>
+            
+            <div class="loader-status" id="loaderStatus">در حال راه‌اندازی سیستم...</div>
+        </div>
+    </div>
+
+
+        <!-- هدر ثابت بالا -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="img/logo-test-2.png" alt="لوگو سیستم" class="logo-img">
+                <div class="logo-text">
+                    <h1 style="font-family: parastoo;"> مرکز آموزش علمی کاربردی شهدای مهندسی نزاجا_بروجرد</h1>
+                    <p>مرکز علمی کاربردی بروجرد</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- نوار خبری زیر هدر -->
+    <div class="news-ticker">
+        <div class="ticker-container">
+            <div class="ticker-label" style="font-family: parastoo;">اخبار فوری</div>
+            <div class="ticker-content" style="font-family: parastoo;">
+                |  متن برای حالت زیرنویس در اینجا قرار میگیرد برای مدیریت میتوانید متن را جایگزین همین متن بکنید | متن برای حالت زیرنویس در اینجا قرار میگیرد برای مدیریت میتوانید متن را جایگزین همین متن بکنید |  متن برای حالت زیرنویس در اینجا قرار میگیرد برای مدیریت میتوانید متن را جایگزین همین متن بکنید |  متن برای حالت زیرنویس در اینجا قرار میگیرد برای مدیریت میتوانید متن را جایگزین همین متن بکنید |  متن برای حالت زیرنویس در اینجا قرار میگیرد برای مدیریت میتوانید متن را جایگزین همین متن بکنید |
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-dashboard" style="margin-top: 180px;">
+        <h1 class="dashboard-title">پنل مدیریت آپلودها</h1>
+        
+        <div class="filter-section">
+            <div class="filter-group">
+                <label for="category-filter">فیلتر بر اساس دسته:</label>
+                <select id="category-filter" class="filter-select">
+                    <option value="all">همه دسته‌ها</option>
+                    <option value="option1">گزینه ۱</option>
+                    <option value="option2">گزینه ۲</option>
+                    <option value="option3">گزینه ۳</option>
+                </select>
+            </div>
+            <div class="search-group">
+                <input type="text" id="search-input" placeholder="جستجو بر اساس نام یا شماره...">
+                <button class="search-btn">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <div class="folders-container">
+            <!-- فولدرهای دسته‌بندی -->
+            <div class="category-folders">
+                <div class="category-folder" data-category="option1">
+                    <div class="folder-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40">
+                            <path fill="currentColor" d="M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z" />
+                        </svg>
+                    </div>
+                    <span class="folder-name">گزینه ۱</span>
+                </div>
+                
+                <div class="category-folder" data-category="option2">
+                    <div class="folder-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40">
+                            <path fill="currentColor" d="M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z" />
+                        </svg>
+                    </div>
+                    <span class="folder-name">گزینه ۲</span>
+                </div>
+                
+                <div class="category-folder" data-category="option3">
+                    <div class="folder-icon">
+                        <svg viewBox="0 0 24 24" width="40" height="40">
+                            <path fill="currentColor" d="M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z" />
+                        </svg>
+                    </div>
+                    <span class="folder-name">گزینه ۳</span>
+                </div>
+            </div>
+            
+            <!-- آپلودهای کاربران -->
+            <div class="uploads-container">
+                <div class="uploads-scroll">
+                    <!-- آیتم‌های آپلود شده -->
+                    <div class="upload-item" data-category="option1">
+                        <div class="upload-image">
+                            <img src="https://via.placeholder.com/200" alt="آپلود کاربر">
+                            <div class="image-overlay">
+                                <h3 class="user-name">محمد محمدی</h3>
+                                <p class="user-phone">09123456789</p>
+                            </div>
+                        </div>
+                        <div class="upload-meta">
+                            <span class="upload-date">1402/05/15</span>
+                            <button class="delete-btn">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- نمونه‌های بیشتر -->
+                    <div class="upload-item" data-category="option2">...</div>
+                    <div class="upload-item" data-category="option3">...</div>
+                    <div class="upload-item" data-category="option1">...</div>
+                    <div class="upload-item" data-category="option2">...</div>
+                    <div class="upload-item" data-category="option3">...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <h3 class="footer-title">درباره سیستم</h3>
+                <p>سیستم مدیریت یکپارچه نیروهای مسلح با آخرین فناوری‌های روز دنیا طراحی شده است تا امکان مدیریت هوشمند و هماهنگ تمامی بخش‌ها را فراهم آورد.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><img src="img/03.png" style="color: #eee; width: 33px;"></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col footer-links">
+                <h3 class="footer-title">لینک‌های سریع</h3>
+                <ul>
+                    <li><a href="news.html"><i class="fas fa-chevron-left"></i> اخبار و اطلاعیه‌ها</a></li>
+                    <li><a href="login.html"><i class="fas fa-chevron-left"></i> پورتال مدیریتی</a></li>
+                    <li><a href="upload.html"><i class="fas fa-chevron-left"></i> ارسال عکس</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col footer-contact">
+                <h3 class="footer-title">تماس با ما</h3>
+                <p><i class="fas fa-phone-alt"></i> تلفن: ۱۲۳۴۵-۰۲۱</p>
+                <p><i class="fas fa-envelope"></i> ایمیل: namalom@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> آدرس :</p>
+                <p><i class="fas fa-clock"></i> ساعت کاری: ۷:۳۰ تا ۱۵:۳۰</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p style="font-family: parastoo;">© 1404 - کلیه حقوق این سایت متعلق به مرکز علمی کاربردی شهدای مهندسی نزاجا - بروجرد میباشد</p>
+    <a href="#" class="footer-button">
+        <div class="footer-text">
+            <span>طراحی و توسعه توسط:</span>
+            <span class="developer-name">HAMED YEGANEH NIKO</span>
+        </div>
+        <i class="fas fa-code"></i>
+    </a>
+        </div>
+    </footer>
+        <div class="floating-support">
+    <div class="support-btn">
+        <i class="fas fa-headset"></i>
+    </div>
+    
+    <div class="support-container">
+        <div class="support-header">
+            <h3>LONEZAJA</h3>
+            <p> از طرق کیک روی اپ پیام رسان پشتیبانی ما می توانید ارتباط بگیرید با ما ! </p>
+        </div>
+        
+        <div class="support-body">
+            <div class="messengers">
+                <a href="https://ble.ir/your-channel" target="_blank" class="messenger-btn">
+                    <img src="img/bale-color.png" style="width: 50px;" >
+                    <span>بله</span>
+                </a>
+                
+                <a href="https://eitaa.com/your-channel" target="_blank" class="messenger-btn">
+                    <img src="img/eitaa-icon-colorful.png" style="width: 50px;" >
+                    <span>ایتا</span>
+                </a>
+
+            </div>
+            
+            <div class="support-slider">
+                <div class="slider-track">
+                   
+                    <div class="slider-item">
+                        <a href="https://eitaa.com/your-channel" target="_blank">
+                            <img src="img/eitaa-icon-colorful.png" style="width: 50px;" >
+                            <span>ایتا</span>
+                        </a>
+                    </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+<style>
+.floating-support {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 9999;
+}
+
+.support-btn {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(26, 58, 111, 0.5);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.support-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(26, 58, 111, 0.7);
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(58, 110, 165, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0);
+    }
+}
+
+.support-container {
+    position: absolute;
+    bottom: 90px;
+    left: 0;
+    width: 300px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: none;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.support-container.active {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.support-header {
+    background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.support-header h3 {
+    font-family: 'Parastoo';
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.support-header p {
+    font-family: 'B Nazanin';
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.support-body {
+    padding: 20px;
+}
+
+.messengers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.messenger-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    font-family: 'B Nazanin';
+    text-align: center;
+}
+
+.messenger-btn:hover {
+    background: var(--secondary-blue);
+    color: white;
+    transform: translateY(-5px);
+}
+
+.messenger-btn i {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.messenger-btn span {
+    font-size: 0.85rem;
+}
+
+.support-slider {
+    background: var(--light-accent);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 15px;
+    padding: 5px 0;
+}
+
+.slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slider-item {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+    width: 80px;
+    text-align: center;
+}
+
+.slider-item a {
+    display: block;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.slider-item a:hover {
+    transform: scale(1.1);
+}
+
+.slider-item i {
+    font-size: 30px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.slider-item span {
+    font-family: 'B Nazanin';
+    font-size: 0.75rem;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .floating-support {
+        bottom: 20px;
+        left: 20px;
+    }
+    
+    .support-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+    
+    .support-container {
+        width: 280px;
+        left: -100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-support {
+        bottom: 15px;
+        left: 15px;
+    }
+    
+    .support-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 18px;
+    }
+    
+    .support-container {
+        width: 260px;
+        left: -110px;
+    }
+    
+    .messengers {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<script>
+    
+document.addEventListener('DOMContentLoaded', function() {
+    const supportBtn = document.querySelector('.support-btn');
+    const supportContainer = document.querySelector('.support-container');
+    
+    supportBtn.addEventListener('click', function() {
+        supportContainer.classList.toggle('active');
+    });
+    
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.floating-support')) {
+            supportContainer.classList.remove('active');
+        }
+    });
+    
+    const sliderTrack = document.querySelector('.slider-track');
+    let slideIndex = 0;
+    
+    function autoSlide() {
+        if (sliderTrack) {
+            slideIndex = (slideIndex + 1) % 5;
+            sliderTrack.scrollTo({
+                left: slideIndex * 95,
+                behavior: 'smooth'
+            });
+        }
+    }
+    
+    setInterval(autoSlide, 3000);
+});
+</script>
+
+     <script>
+            document.addEventListener('DOMContentLoaded', function() {
+           
+            function createParticles() {
+                const particlesContainer = document.getElementById('loaderParticles');
+                const particleCount = 30;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('loader-particle');
+                    
+                    const size = Math.random() * 4 + 2;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.bottom = `-10px`;
+                    
+                    const duration = Math.random() * 20 + 10;
+                    particle.style.animationDuration = `${duration}s`;
+                    
+                    const delay = Math.random() * 10;
+                    particle.style.animationDelay = `${delay}s`;
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+
+            function simulateLoading() {
+                const progressBar = document.getElementById('loaderBar');
+                const statusText = document.getElementById('loaderStatus');
+                const steps = [
+                    {progress: 15, text: "در حال راه‌اندازی سیستم..."},
+                    {progress: 30, text: "در حال بارگذاری ماژول‌ها..."},
+                    {progress: 50, text: "در حال اتصال به پایگاه داده..."},
+                    {progress: 75, text: "در حال آماده‌سازی رابط کاربری..."},
+                    {progress: 90, text: "تقریباً آماده است..."},
+                    {progress: 100, text: "بارگذاری کامل شد!"}
+                ];
+            
+                
+                let currentStep = 0;
+                
+                const interval = setInterval(() => {
+                    if (currentStep < steps.length) {
+                        progressBar.style.width = `${steps[currentStep].progress}%`;
+                        statusText.textContent = steps[currentStep].text;
+                        currentStep++;
+                    } else {
+                        clearInterval(interval);
+
+                        setTimeout(() => {
+                            document.getElementById('luxuryLoader').style.opacity = '0';
+                            setTimeout(() => {
+                                document.getElementById('luxuryLoader').style.display = 'none';
+                            }, 500);
+                        }, 1000);
+                    }
+                }, 800);
+            }
+            createParticles();
+            simulateLoading();
+        });
+// بعد از خط 350 در admin.html، این کد رو اضافه کن:
+
+async function loadUploads() {
+  try {
+    const response = await fetch('http://localhost:5000/api/uploads');
+    const uploads = await response.json();
+    
+    const container = document.querySelector('.uploads-scroll');
+    container.innerHTML = '';
+    
+    uploads.forEach(item => {
+      const itemElement = `
+        <div class="upload-item" data-category="${item.option}">
+          <div class="upload-image">
+            <img src="http://localhost:5000/${item.imagePath}" alt="آپلود کاربر">
+            <div class="image-overlay">
+              <h3 class="user-name">${item.name}</h3>
+              <p class="user-phone">${item.personnelNumber}</p>
+            </div>
+          </div>
+          <div class="upload-meta">
+            <span class="upload-date">${new Date(item.uploadDate).toLocaleDateString('fa-IR')}</span>
+            <button class="delete-btn" data-id="${item._id}">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+      container.innerHTML += itemElement;
+    });
+  } catch (error) {
+    console.error('خطا در دریافت داده‌ها:', error);
+  }
+}
+
+// زمان لود صفحه داده‌ها رو بگیر
+loadUploads();
+    </script>
+</body>
+<script>
+    whi
+</script>
+</html>

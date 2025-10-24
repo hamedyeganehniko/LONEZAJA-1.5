@@ -1,0 +1,3269 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرکز آموزش علمی کاربردی شهدای مهندسی نزاجا_بروجرد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* پالت رنگی اصلی */
+            --primary-light: #F8F9FA;
+            --primary-dark: #1A3A6F;
+            --secondary-blue: #3A6EA5;
+            --accent-silver: #C0C0C0;
+            --text-dark: #343A40;
+            --text-gray: #6C757D;
+            
+            /* رنگ‌های تکمیلی */
+            --light-accent: #E9ECEF;
+            --hover-blue: #3971d1;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'B Titr', 'B Nazanin', Tahoma, sans-serif;
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        .main-header {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--accent-silver);
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .logo-text p {
+            font-family: 'B Nazanin';
+            font-size: 0.9rem;
+            color: var(--accent-silver);
+            margin-top: 3px;
+        }
+        
+        .news-ticker {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 10px 0;
+            position: fixed;
+            top: 80px;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 3px 10px var(--shadow-color);
+        }
+        
+        .ticker-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ticker-label {
+            background-color: var(--primary-dark);
+            padding: 15px 30px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-left: 15px;
+        }
+        
+        .ticker-content {
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .main-content {
+            margin-top: 140px;
+            padding: 40px 0;
+            min-height: calc(100vh - 300px);
+        }
+        
+        .dashboard {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            color: var(--primary-dark);
+            font-size: 2rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-blue), transparent);
+        }
+        
+        .command-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .command-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            position: relative;
+            z-index: 1;
+            border-top: 4px solid var(--secondary-blue);
+            transform: translateY(0);
+        }
+        
+        .command-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 20px;
+            background-color: var(--light-accent);
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-blue));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .card-desc {
+            color: var(--text-gray);
+            font-family: 'B Nazanin';
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .card-btn {
+            display: inline-block;
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'B Nazanin';
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .card-btn:hover {
+            background-color: var(--hover-blue);
+            box-shadow: 0 5px 15px rgba(58, 110, 165, 0.4);
+        }
+        
+        .card-btn:hover::before {
+            left: 100%;
+        }
+        
+        .tech-dots {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .tech-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: var(--secondary-blue);
+            border-radius: 50%;
+            opacity: 0;
+            animation: dotFade 4s infinite;
+        }
+        
+        @keyframes dotFade {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col {
+            margin-bottom: 30px;
+        }
+        
+        .footer-title {
+            color: var(--accent-silver);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary-blue);
+        }
+        
+        .footer-about p {
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--accent-silver);
+            text-decoration: none;
+            font-family: 'B Nazanin';
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-left: 10px;
+            color: var(--secondary-blue);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-10px);
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+        }
+        
+        .footer-contact i {
+            margin-left: 10px;
+            color: var(--secondary-blue);
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent-silver);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-blue);
+            color: white;
+            transform: translateY(-5px) rotate(10deg);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--accent-silver);
+            font-family: 'B Nazanin';
+        }
+        
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                margin-top: 160px;
+            }
+            
+            .news-ticker {
+                top: 70px;
+            }
+            
+            .command-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-text h1 {
+                font-size: 0.8rem;
+            }
+            
+            .ticker-label {
+                display: none;
+                margin-top: 300px;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+        ::-webkit-scrollbar {
+            border-radius: 100px;
+            width: 10px;
+            height: 15px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background:var(--primary-dark);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-blue);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-dark);
+        }
+        @font-face {
+	font-family: Parastoo;
+	src: url('Parastoo-Bold.eot');
+	src: url('Parastoo-Bold.eot?#iefix') format('embedded-opentype'),
+		 url('Parastoo-Bold.woff') format('woff'),
+		 url('Parastoo-Bold.ttf') format('truetype');
+	font-weight: bold;
+}
+    </style>
+    <style>
+.main-nav {
+    margin-right: auto;
+    position: relative;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 5px;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-family: 'B Nazanin';
+    font-size: 1rem;
+    display: block;
+    transition: all 0.3s;
+}
+
+.nav-link:hover {
+    background-color: var(--hover-blue);
+}
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: white;
+    min-width: 200px;
+    border-radius: 0px 0px 8px 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.nav-item:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.submenu li a {
+    color: var(--text-dark);
+    padding: 8px 20px;
+    display: block;
+    text-decoration: none;
+    font-family: 'B Nazanin';
+    transition: all 0.3s;
+}
+
+.submenu li a:hover {
+    background-color: var(--light-accent);
+    color: var(--primary-dark);
+    padding-right: 25px;
+}
+
+.hamburger {
+    display: none;
+    width: 30px;
+    height: 20px;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    z-index: 1001;
+}
+
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.3s;
+}
+
+/* استایل‌های ریسپانسیو برای منو */
+@media (max-width: 992px) {
+    .main-nav {
+        margin-right: 0;
+    }
+    
+    .nav-list {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: var(--primary-dark);
+        flex-direction: column;
+        padding: 100px 20px 20px;
+        transition: all 0.5s ease;
+        z-index: 1000;
+    }
+    
+    .nav-list.active {
+        right: 0;
+    }
+    
+    .nav-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .submenu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background-color: transparent;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        padding: 0;
+    }
+    
+    .nav-item:hover .submenu {
+        max-height: 500px;
+    }
+    
+    .submenu li a {
+        color: var(--accent-silver);
+        padding-right: 30px;
+    }
+    
+    .submenu li a:hover {
+        background-color: transparent;
+        color: white;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-link {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+}
+    </style>
+    
+<style>
+    .modern-news-container {
+        background: linear-gradient(135deg, var(--primary-light) 0%, white 100%);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(26, 58, 111, 0.1);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 40px;
+    }
+    
+    .modern-news-container::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(58, 110, 165, 0.05) 0%, transparent 70%);
+        z-index: 0;
+    }
+    
+    .featured-news {
+        margin-bottom: 40px;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .featured-slide {
+        display: flex;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .featured-image {
+        flex: 1;
+        min-height: 350px;
+        background-size: cover;
+        background-position: center;
+    }
+    
+    .featured-content {
+        flex: 1;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: white;
+    }
+    
+    .news-badge {
+        background: linear-gradient(90deg, #E53E3E, #C53030);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        align-self: flex-start;
+        margin-bottom: 15px;
+        font-family: 'B Nazanin';
+    }
+    
+    .featured-title {
+        font-size: 1.8rem;
+        color: var(--primary-dark);
+        margin-bottom: 15px;
+        line-height: 1.4;
+        font-family: 'Parastoo';
+    }
+    
+    .featured-desc {
+        color: var(--text-gray);
+        line-height: 1.8;
+        margin-bottom: 25px;
+        font-family: 'B Nazanin';
+        font-size: 1.1rem;
+    }
+    
+    .read-more-btn {
+        align-self: flex-start;
+        background: var(--primary-dark);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-family: 'B Nazanin';
+        display: flex;
+        align-items: center;
+        transition: all 0.3s;
+    }
+    
+    .read-more-btn i {
+        margin-right: 8px;
+        transition: transform 0.3s;
+    }
+    
+    .read-more-btn:hover {
+        background: var(--hover-blue);
+        box-shadow: 0 5px 15px rgba(58, 110, 165, 0.4);
+    }
+    
+    .read-more-btn:hover i {
+        transform: translateX(-5px);
+    }
+    
+    .news-slider-container {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .news-slider-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+    
+    .news-slider-header h3 {
+        color: var(--primary-dark);
+        font-size: 1.5rem;
+        font-family: 'Parastoo';
+    }
+    
+    .slider-controls {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .slider-controls button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        background: var(--primary-dark);
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+    }
+    
+    .slider-controls button:hover {
+        background: var(--hover-blue);
+        transform: scale(1.1);
+    }
+    
+    .news-slider {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+    }
+    
+    .news-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .news-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .news-card-image {
+        height: 180px;
+        background-size: cover;
+        background-position: center;
+    }
+    
+    .news-card-content {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .news-date {
+        color: var(--secondary-blue);
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+        font-family: 'B Nazanin';
+    }
+    
+    .news-card-content h4 {
+        color: var(--primary-dark);
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+        line-height: 1.5;
+        font-family: 'Parastoo';
+        flex-grow: 1;
+    }
+    
+    .news-card-content p {
+        color: var(--text-gray);
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 15px;
+        font-family: 'B Nazanin';
+    }
+    
+    .news-link {
+        color: var(--secondary-blue);
+        text-decoration: none;
+        font-family: 'B Nazanin';
+        font-weight: bold;
+        align-self: flex-start;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s;
+    }
+    
+    .news-link::before {
+        content: '›';
+        margin-left: 5px;
+        transition: transform 0.3s;
+    }
+    
+    .news-link:hover {
+        color: var(--hover-blue);
+    }
+    
+    .news-link:hover::before {
+        transform: translateX(-5px);
+    }
+    
+    /* ریسپانسیو */
+    @media (max-width: 992px) {
+        .featured-slide {
+            flex-direction: column;
+        }
+        
+        .featured-image {
+            min-height: 250px;
+        }
+        
+        .featured-title {
+            font-size: 1.5rem;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .modern-news-container {
+            padding: 20px;
+        }
+        
+        .news-slider-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .featured-content {
+            padding: 20px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .featured-title {
+            font-size: 1.3rem;
+        }
+        
+        .featured-desc {
+            font-size: 1rem;
+        }
+        
+        .news-slider {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+<!-- کد اسلایدر -->
+<style>
+    /* استایل اسلایدر مدرن و جذاب */
+    .hero-slider {
+        position: relative;
+        width: 100%;
+        height: 500px;
+        margin: 60px 0;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(26, 58, 111, 0.3);
+    }
+    
+    .hero-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+        display: flex;
+        align-items: center;
+        padding: 0 80px;
+        background-size: cover;
+        background-position: center;
+        transform: scale(1.03);
+    }
+    
+    .hero-slide.active {
+        opacity: 1;
+        transform: scale(1);
+        z-index: 3;
+    }
+    
+    .hero-content {
+        max-width: 600px;
+        background: rgba(26, 58, 111, 0.88);
+        padding: 40px;
+        border-radius: 12px;
+        color: white;
+        backdrop-filter: blur(10px);
+        transform: translateY(30px);
+        opacity: 0;
+        transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1) 0.3s, 
+                    opacity 1s cubic-bezier(0.23, 1, 0.32, 1) 0.3s;
+        border-left: 4px solid var(--secondary-blue);
+    }
+    
+    .hero-slide.active .hero-content {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    
+    .hero-badge {
+        background: linear-gradient(90deg, #E53E3E, #C53030);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-size: 0.95rem;
+        display: inline-block;
+        margin-bottom: 20px;
+        font-family: 'B Nazanin';
+        box-shadow: 0 4px 12px rgba(229, 62, 62, 0.3);
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        line-height: 1.3;
+        font-family: 'Parastoo';
+        color: white;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    .hero-desc {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 30px;
+        font-family: 'B Nazanin';
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .hero-btn {
+        display: inline-flex;
+        align-items: center;
+        background: linear-gradient(90deg, var(--secondary-blue), var(--primary-dark));
+        color: white;
+        padding: 14px 32px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-family: 'B Nazanin';
+        font-size: 1.1rem;
+        transition: all 0.4s;
+        box-shadow: 0 6px 20px rgba(58, 110, 165, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-btn:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: 0.5s;
+    }
+    
+    .hero-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(58, 110, 165, 0.6);
+    }
+    
+    .hero-btn:hover:before {
+        left: 100%;
+    }
+    
+    .hero-btn i {
+        margin-right: 10px;
+        transition: transform 0.4s;
+    }
+    
+    .hero-btn:hover i {
+        transform: translateX(-5px);
+    }
+    
+    .slider-nav {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+        z-index: 10;
+    }
+    
+    .slider-indicator {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.4s;
+        border: 2px solid transparent;
+    }
+    
+    .slider-indicator.active {
+        background: white;
+        transform: scale(1.4);
+        border-color: var(--secondary-blue);
+    }
+    
+    .slider-arrows {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 30px;
+        z-index: 10;
+        transform: translateY(-50%);
+    }
+    
+    .slider-arrow {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: rgba(26, 58, 111, 0.9);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.4s;
+        font-size: 1.4rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(5px);
+    }
+    
+    .slider-arrow:hover {
+        background: var(--secondary-blue);
+        transform: scale(1.1);
+    }
+    
+    .slider-progress {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 4px;
+        background: var(--secondary-blue);
+        width: 0%;
+        transition: width 0.3s linear;
+        z-index: 10;
+    }
+    
+    /* ریسپانسیو */
+    @media (max-width: 1200px) {
+        .hero-slider {
+            height: 450px;
+        }
+        
+        .hero-slide {
+            padding: 0 60px;
+        }
+        
+        .hero-title {
+            font-size: 2.2rem;
+        }
+    }
+    
+    @media (max-width: 992px) {
+        .hero-slider {
+            height: 400px;
+        }
+        
+        .hero-title {
+            font-size: 2rem;
+        }
+        
+        .hero-content {
+            padding: 30px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .hero-slider {
+            height: 380px;
+            margin: 40px 0;
+        }
+        
+        .hero-slide {
+            padding: 0 30px;
+        }
+        
+        .hero-title {
+            font-size: 1.8rem;
+        }
+        
+        .hero-desc {
+            font-size: 1.1rem;
+        }
+        
+        .hero-content {
+            padding: 25px;
+        }
+        
+        .slider-arrow {
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .hero-slider {
+            height: 350px;
+            border-radius: 12px;
+        }
+        
+        .hero-slide {
+            padding: 0 20px;
+        }
+        
+        .hero-title {
+            font-size: 1.6rem;
+        }
+        
+        .hero-desc {
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content {
+            padding: 20px;
+        }
+        
+        .hero-btn {
+            padding: 12px 25px;
+            font-size: 1rem;
+        }
+        
+        .slider-arrow {
+            width: 45px;
+            height: 45px;
+        }
+    }
+</style>
+<style>
+    /* استایل بخش گالری مربعی */
+    .gallery-section {
+        margin: 70px 0;
+        padding: 40px 0;
+        background: linear-gradient(135deg, var(--primary-light) 0%, #f0f4f8 100%);
+        border-radius: 16px;
+    }
+    
+    .gallery-title {
+        text-align: center;
+        color: var(--primary-dark);
+        font-size: 2.2rem;
+        margin-bottom: 50px;
+        font-family: 'Parastoo';
+        position: relative;
+        padding-bottom: 15px;
+    }
+    
+    .gallery-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        right: 50%;
+        transform: translateX(50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--secondary-blue), var(--primary-dark));
+        border-radius: 2px;
+    }
+    
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 30px;
+        width: 90%;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .gallery-item {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(26, 58, 111, 0.15);
+        transition: all 0.4s ease;
+        height: 280px;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .gallery-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(26, 58, 111, 0.2);
+    }
+    
+    .gallery-image {
+        height: 180px;
+        background-color: var(--light-accent);
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .gallery-image::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent 0%, rgba(26, 58, 111, 0.7) 100%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+    
+    .gallery-item:hover .gallery-image::after {
+        opacity: 1;
+    }
+    
+    .gallery-content {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    
+    .gallery-item-title {
+        color: var(--primary-dark);
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        font-family: 'Parastoo';
+        text-align: center;
+    }
+    
+    .gallery-item-desc {
+        color: var(--text-gray);
+        font-size: 0.9rem;
+        line-height: 1.6;
+        font-family: 'B Nazanin';
+        text-align: center;
+    }
+    
+    .gallery-link {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        height: 100%;
+    }
+    
+    .gallery-link:hover {
+        color: inherit;
+    }
+    
+    /* ریسپانسیو */
+    @media (max-width: 1200px) {
+        .gallery-grid {
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        }
+    }
+    
+    @media (max-width: 992px) {
+        .gallery-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .gallery-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+        }
+        
+        .gallery-image {
+            height: 150px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .gallery-grid {
+            grid-template-columns: 1fr;
+            max-width: 300px;
+        }
+        
+        .gallery-title {
+            font-size: 1.8rem;
+        }
+    }
+</style>
+<style>
+    /* استایل پشتیبانی شناور */
+.floating-support {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 9999;
+}
+
+.support-btn {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(26, 58, 111, 0.5);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.support-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(26, 58, 111, 0.7);
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(58, 110, 165, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0);
+    }
+}
+
+.support-container {
+    position: absolute;
+    bottom: 90px;
+    left: 0;
+    width: 300px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: none;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.support-container.active {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.support-header {
+    background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.support-header h3 {
+    font-family: 'Parastoo';
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.support-header p {
+    font-family: 'B Nazanin';
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.support-body {
+    padding: 20px;
+}
+
+.messengers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.messenger-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    font-family: 'B Nazanin';
+    text-align: center;
+}
+
+.messenger-btn:hover {
+    background: var(--secondary-blue);
+    color: white;
+    transform: translateY(-5px);
+}
+
+.messenger-btn i {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.messenger-btn span {
+    font-size: 0.85rem;
+}
+
+.support-slider {
+    background: var(--light-accent);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 15px;
+    padding: 5px 0;
+}
+
+.slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slider-item {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+    width: 80px;
+    text-align: center;
+}
+
+.slider-item a {
+    display: block;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.slider-item a:hover {
+    transform: scale(1.1);
+}
+
+.slider-item i {
+    font-size: 30px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.slider-item span {
+    font-family: 'B Nazanin';
+    font-size: 0.75rem;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .floating-support {
+        bottom: 20px;
+        left: 20px;
+    }
+    
+    .support-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+    
+    .support-container {
+        width: 280px;
+        left: -100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-support {
+        bottom: 15px;
+        left: 15px;
+    }
+    
+    .support-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 18px;
+    }
+    
+    .support-container {
+        width: 260px;
+        left: -110px;
+    }
+    
+    .messengers {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<style>
+        .footer-button {
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 11px 12px;
+            background: linear-gradient(135deg, #1A3A6F 0%, #3A6EA5 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            z-index: 1;
+        }
+        
+        .footer-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 114, 255, 0.4);
+            color: #fff;
+        }
+        
+        .footer-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1A3A6F 0%, #4facfe71 100%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+        
+        .footer-button:hover::before {
+            opacity: 1;
+        }
+        
+        .footer-button i {
+            margin-left: 10px;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .footer-button:hover i {
+            transform: translateX(5px) rotate(360deg);
+        }
+        
+        .footer-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+        
+        .developer-name {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 30px rgba(0, 114, 255, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+        }
+        
+        .footer-button {
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+
+        /* استایل برای مخفی کردن کارت مدیریتی */
+.command-card[data-admin="true"] {
+    display: none;
+}
+
+/* نمایش کارت مدیریتی وقتی کلاس active دارد */
+.command-card[data-admin="true"].active {
+    display: block;
+}
+</style>
+<style>
+/* استایل منوی کلیک راست ترکیبی */
+.custom-context-menu {
+    position: fixed;
+    background: linear-gradient(135deg, #1A3A6F, #3A6EA5);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    padding: 8px 0;
+    z-index: 10000;
+    min-width: 240px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    display: none;
+    font-family: 'B Nazanin', Tahoma, sans-serif;
+}
+
+.custom-context-menu.active {
+    display: block;
+    animation: menuFadeIn 0.3s ease;
+}
+
+@keyframes menuFadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.context-menu-item {
+    padding: 10px 16px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.context-menu-item:last-child {
+    border-bottom: none;
+}
+
+.context-menu-item:hover {
+    background: rgba(255,255,255,0.15);
+    padding-right: 20px;
+}
+
+.context-menu-item i {
+    margin-left: 10px;
+    font-size: 14px;
+    width: 16px;
+    text-align: center;
+}
+
+.context-menu-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 4px 0;
+}
+
+.context-menu-header {
+    padding: 8px 16px;
+    background: rgba(0,0,0,0.3);
+    color: #C0C0C0;
+    font-size: 11px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.shortcut-key {
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    font-family: Tahoma, sans-serif;
+    direction: ltr;
+}
+
+.menu-section {
+    background: rgba(0,0,0,0.1);
+    padding: 6px 16px;
+    color: #C0C0C0;
+    font-size: 11px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.inspect-help {
+    background: rgba(255,255,255,0.1);
+    border-left: 3px solid #4CAF50;
+}
+</style>
+
+
+<style>
+
+        .inslactor {
+            max-width: 1200px;
+            width: 100%;
+            gap:100px;
+            /*margin-right: 350px;*/
+        }
+            
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h1 {
+            font-size: 2.5rem;
+            color: #0062c3;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #0062c3, #00a8ff);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .intro-boxes {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        .intro-box {
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 98, 195, 0.1);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+        }
+        
+        .intro-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #0062c3, #00a8ff);
+            z-index: 2;
+        }
+        
+        .intro-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .intro-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 98, 195, 0.15);
+        }
+        
+        .image-container {
+            flex: 0 0 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .image-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 98, 195, 0.1) 0%, rgba(0, 168, 255, 0.05) 100%);
+            z-index: 1;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 280px;
+            background: #f8fbff;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            border: 2px dashed #0062c3;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .image-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .intro-box:hover .image-placeholder {
+            transform: scale(1.03);
+        }
+        
+        .content {
+            flex: 0 0 55%;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .title {
+            color: #0062c3;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #0062c3, #00a8ff);
+            border-radius: 2px;
+        }
+        
+        .description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, #0062c3, #00a8ff);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: fit-content;
+            box-shadow: 0 5px 15px rgba(0, 98, 195, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #00a8ff, #0062c3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .btn:hover::before {
+            opacity: 1;
+        }
+        
+        .btn span {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 98, 195, 0.4);
+        }
+        
+        /* حالت‌های مختلف برای باکس‌ها */
+        .box-1 {
+            flex-direction: row;
+        }
+        
+        .box-2 {
+            flex-direction: row-reverse;
+        }
+        
+        .box-2::before {
+            right: auto;
+            left: 0;
+        }
+        
+        .box-3 {
+            flex-direction: row;
+        }
+        
+        /* رسپانسیو تا 300px */
+        @media (max-width: 992px) {
+            .intro-box {
+                flex-direction: column !important;
+            }
+            
+            .image-container, .content {
+                flex: 0 0 100%;
+            }
+            
+            .image-container {
+                padding: 30px;
+            }
+            
+            .content {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title h1 {
+                font-size: 2rem;
+            }
+            
+            .title {
+                font-size: 1.5rem;
+            }
+            
+            .image-placeholder {
+                height: 220px;
+            }
+            
+            .image-container, .content {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .section-title {
+                margin-bottom: 40px;
+            }
+            
+            .section-title h1 {
+                font-size: 1.7rem;
+            }
+            
+            .section-title p {
+                font-size: 1rem;
+            }
+            
+            .intro-boxes {
+                gap: 30px;
+            }
+            
+            .image-placeholder {
+                height: 180px;
+            }
+            
+            .title {
+                font-size: 1.3rem;
+            }
+            
+            .description {
+                font-size: 0.95rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 300px) {
+            .section-title h1 {
+                font-size: 1.5rem;
+            }
+            
+            .section-title p {
+                font-size: 0.9rem;
+            }
+            
+            .image-placeholder {
+                height: 150px;
+            }
+            
+            .title {
+                font-size: 1.2rem;
+            }
+            
+            .description {
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+</style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="logo-test-2.png" alt="لوگو سیستم" class="logo-img">
+                <div class="logo-text">
+                    <h1 style="font-family: parastoo;"> مرکز آموزش علمی کاربردی شهدای مهندسی نزاجا_بروجرد</h1>
+                    <p>مرکز علمی کاربردی بروجرد</p>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" style="margin-right: 250px;">
+    <ul class="nav-list">
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-home" style="font-size: 20px; padding-left: 5px;"></i> صفحه اصلی
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-info-circle" style="font-size: 20px; padding-left: 5px;"></i> درباره مرکز
+            </a>
+            <ul class="submenu">
+                <li><a href="aboutus.html"><i class="fas fa-history"></i> تاریخچه و معرفی</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-bullseye"></i> اهداف و ماموریت‌ها</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-file-alt"></i> اساسنامه و مقررات</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-phone"></i> تماس با ما</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-graduation-cap" style="font-size: 20px; padding-left: 5px;"></i> رشته‌های تحصیلی
+            </a>
+            <ul class="submenu">
+                <li><a href="#"><i class="fas fa-laptop-code"></i> مهندسی فناوری اطلاعات</a></li>
+                <li><a href="#"><i class="fas fa-desktop"></i> مهندسی کامپیوتر</a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i> مدیریت کسب و کار</a></li>
+                <li><a href="#"><i class="fas fa-calculator"></i> حسابداری</a></li>
+                <li><a href="#"><i class="fas fa-cogs"></i> رشته‌های فنی و مهندسی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-book" style="font-size: 20px; padding-left: 5px;"></i> امور آموزشی
+            </a>
+            <ul class="submenu">
+                <li><a href="datelearning.html"><i class="fas fa-calendar-alt"></i> تقویم آموزشی</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-clock"></i> برنامه کلاسی</a></li>
+                <li><a href="samaneAsatid.html"><i class="fas fa-user-tie"></i> اساتید و مدرسان</a></li>
+                <li><a href="#"><i class="fas fa-chart-bar"></i> اعلام نمرات</a></li>
+                <li><a href="#"><i class="fas fa-clipboard-list"></i> مقررات آموزشی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-users" style="font-size: 20px; padding-left: 5px;"></i> امور دانشجویی
+            </a>
+            <ul class="submenu">
+                <li><a href="aboutus.html"><i class="fas fa-user-plus"></i> ثبت نام و پذیرش</a></li>
+                <li><a href="aboutus.css"><i class="fas fa-clipboard-check"></i> شرایط و ضوابط</a></li>
+                <li><a href="#"><i class="fas fa-palette"></i> فعالیت‌های فرهنگی</a></li>
+                <li><a href="#"><i class="fas fa-hand-holding-usd"></i> بورسیه و کمک‌هزینه</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-hands-helping"></i> پشتیبانی دانشجویی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-newspaper" style="font-size: 20px; padding-left: 5px;"></i> اخبار و رویدادها
+            </a>
+            <ul class="submenu">
+                <li><a href="news.html"><i class="fas fa-bullhorn"></i> اخبار مرکز</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-flask"></i> رویدادهای علمی</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-microphone"></i> همایش‌ها و سمینارها</a></li>
+                <li><a href="#"><i class="fas fa-briefcase"></i> فرصت‌های شغلی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-laptop" style="font-size: 20px; padding-left: 5px;"></i> خدمات الکترونیک
+            </a>
+            <ul class="submenu">
+                <li><a href="samaneomurdaneshjooii.html"><i class="fas fa-graduation-cap"></i> سامانه آموزشی</a></li>
+                <li><a href="samaneAsatid.html"><i class="fas fa-chalkboard-teacher"></i> پورتال اساتید</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-file-signature"></i> درخواست‌های اداری</a></li>
+                <li><a href="#"><i class="fas fa-book-open"></i> آرشیو منابع آموزشی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-search" style="font-size: 20px; padding-left: 5px;"></i> پژوهش و فناوری
+            </a>
+            <ul class="submenu">
+                <li><a href="#"><i class="fas fa-file-contract"></i> پایان‌نامه‌ها</a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> مقالات و تحقیقات</a></li>
+                <li><a href="#"><i class="fas fa-trophy"></i> دستاوردهای پژوهشی</a></li>
+                <li><a href="#"><i class="fas fa-lightbulb"></i> کارآفرینی و نوآوری</a></li>
+            </ul>
+        </li>
+    </ul>
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+    </header>
+    
+    <div class="news-ticker" style="margin-top: 60px;">
+        <div class="ticker-container">
+            <div class="ticker-label" style="font-family: parastoo;">اخبار فوری</div>
+            <div class="ticker-content" style="font-family: parastoo;">
+                رییس کل دانشگاه علمی کاربردی استان لرستان از ساخت 3 مرکز اموزشی و ساخت فرصت های شغلی بیشتر خبر داد ! ‖‖  برگذاری نشست تبیین اندیشه های امام خمینی (ره) در در دانشگاه جامع علمی کاربردی •
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-slider" style="margin-top: 240px;">
+    <div class="slider-progress"></div>
+    
+    <div class="hero-slide active" style=" background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('67a331bdabab2-\ \(1\).jpg'); ">
+
+    </div>
+    
+    <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('67a331d79e490-.jpg');">
+
+    </div>
+    
+    <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('1670420709-.jpg');">
+
+    </div>
+
+    <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('67ec4da68694d-1.jpg.jpg');">
+
+    </div>
+    
+    <div class="slider-arrows">
+        <div class="slider-arrow prev"><i class="fas fa-chevron-right"></i></div>
+        <div class="slider-arrow next"><i class="fas fa-chevron-left"></i></div>
+    </div>
+    
+    <div class="slider-nav">
+        <div class="slider-indicator active"></div>
+        <div class="slider-indicator"></div>
+        <div class="slider-indicator"></div>
+        <div class="slider-indicator"></div>
+
+    </div>
+</div>
+
+
+<section class="news-section" style="margin-bottom: 60px; margin-top: 100px;">
+    <div class="dashboard">
+        <h2 class="section-title" style="font-family: parastoo;"> آخرین اخبار </h2>
+        
+        <div class="modern-news-container">
+            <div class="featured-news">
+                <div class="featured-slider">
+                    <div class="featured-slide active">
+                        <div class="featured-image" style="background-image: url('vizheh+.jpg')"></div>
+                        <div class="featured-content">
+                            <h3 class="featured-title">برگزاری نشست تبیین اندیشه‌های امام خمینی(ره) در دانشگاه جامع علمی کاربردی لرستان</h3>
+                            <p class="featured-desc">به مناسبت بزرگداشت سالگرد ارتحال ملکوتی بنیان‌گذار کبیر انقلاب اسلامی ایران، با حضور رئیس دفاتر نهاد نمایندگی مقام معظم رهبری در دانشگاه‌های لرستان....</p>
+                            <a href="news-2.html" class="read-more-btn">مطالعه کامل خبر <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="news-slider-container">
+                <div class="news-slider-header">
+                    <h3>تازه‌ترین اخبار</h3>
+                    <div class="slider-controls">
+                        <button class="slider-prev"><i class="fas fa-chevron-right"></i></button>
+                        <button class="slider-next"><i class="fas fa-chevron-left"></i></button>
+                    </div>
+                </div>
+                
+                <div class="news-slider">
+                    <div class="news-slide">
+                        <div class="news-card">
+                            <div class="news-card-image" style="background-image: url('68a0440c6c7ca-photo20002032408.jpg')"></div>
+                            <div class="news-card-content">
+                                <span class="news-date">25 مرداد 1404</span>
+                                <h4> راه اندازی سه مرکز علمی کاربردی در استان لرستان  </h4>
+                                <p>  رئیس دانشگاه جامع علمی‌کاربردی لرستان از راه اندازی سه مرکز مدیریت مهارت آموزی و مشاوره شغلی ....</p>
+                                <a href="news-1.html" class="news-link">ادامه مطلب</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <div class="inslactor">
+        
+        <div class="intro-boxes">
+            <div class="intro-box box-1">
+                <div class="image-container">
+                    <div class="image-placeholder">
+                        <img src="vector3.png">
+                        
+                    </div>
+                </div>
+                <div class="content">
+                    <h2 class="title" style="font-family: parastoo;">ارسال مستندات و تصویر ها</h2>
+                    <p class="description" style="font-family: parastoo;">
+                        شما در این صفحه میتوانید عکس و مستندات خود را برای پشتیبانی ما ارسال نمیاید شما در این بخش باید با استفاده از کد دانشجویی خود که از مرکز گرفته وارد بخش آپلود میشوید
+                    </p>
+                    <a href="upload.html" class="btn"><i class="fas fa-arrow-left"></i> <span style="font-family: parastoo;"> دیدن این بخش </span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <main class="main-content" style="margin-top: 100px;">
+        <div class="dashboard">
+            <h2 class="section-title" style="font-family: parastoo;">دسترسی سریع به سامانه‌ها</h2>
+            
+            <div class="tech-dots">
+                <div class="tech-dot" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+                <div class="tech-dot" style="top: 70%; left: 80%; animation-delay: 1s;"></div>
+                <div class="tech-dot" style="top: 40%; left: 50%; animation-delay: 2s;"></div>
+                <div class="tech-dot" style="top: 30%; left: 70%; animation-delay: 3s;"></div>
+            </div>
+
+
+            
+            
+            <div class="command-cards">
+    <div class="command-card">
+        <div class="card-header">
+            <div class="card-icon">
+                <i class="fas fa-newspaper"></i>
+            </div>
+            <h3 class="card-title" style="font-family: parastoo;">سامانه اخبار و گزارشات</h3>
+        </div>
+        <div class="card-body">
+            <p class="card-desc">دسترسی به آخرین اخبار، گزارشات میدانی و تحلیل‌های در سراسر کشور</p>
+            <a href="news.html" class="card-btn">ورود به سامانه</a>
+        </div>
+    </div>
+    
+    <div class="command-card">
+        <div class="card-header">
+            <div class="card-icon">
+                <i class="fas fa-camera"></i>
+            </div>
+            <h3 class="card-title"  style="font-family: parastoo;"> سیستم ارسال تصاویر </h3>
+        </div>
+        <div class="card-body">
+            <p class="card-desc"> تصاویر بعد از ارسال به پورتال مدیرتی و توسط مدیران بازدید میشوند </p>
+            <a href="upload.html" class="card-btn">ارسال مستندات</a>
+        </div>
+    </div>
+    
+<div class="command-card" data-admin="true">
+    <div class="card-header">
+        <div class="card-icon">
+            <i class="fas fa-user-shield"></i>
+        </div>
+        <h3 class="card-title" style="font-family: parastoo;">پورتال مدیریتی</h3>
+    </div>
+    <div class="card-body">
+        <p class="card-desc">این پورتال برای ادمین ها و مدیران گرامی میباشد دسترسی به این بخش فقط در صورت رمز مخفی است</p>
+        <a href="login.html" class="card-btn">ورود مدیران</a>
+    </div>
+</div>
+    
+    <div class="command-card">
+        <div class="card-header">
+            <div class="card-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3 class="card-title" style="font-family: parastoo;">سامانه آموزشی دانشجویان</h3>
+        </div>
+        <div class="card-body">
+            <p class="card-desc">دسترسی به برنامه درسی، نمرات، ثبت نام و سایر خدمات آموزشی</p>
+            <a href="samaneomurdaneshjooii.html" class="card-btn">ورود به سامانه</a>
+        </div>
+    </div>
+    
+    <!--<div class="command-card">
+        <div class="card-header">
+            <div class="card-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <h3 class="card-title" style="font-family: parastoo;">منابع درسی و کتابخانه</h3>
+        </div>
+        <div class="card-body">
+            <p class="card-desc">دسترسی به منابع درسی، کتاب‌های الکترونیکی و مقالات علمی</p>
+            <a href="manabeketab.html" class="card-btn">مشاهده منابع</a>
+        </div>
+    </div>-->
+    
+    <!--<div class="command-card">
+        <div class="card-header">
+            <div class="card-icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <h3 class="card-title" style="font-family: parastoo;">تقویم آموزشی</h3>
+        </div>
+        <div class="card-body">
+            <p class="card-desc">مشاهده تاریخ‌های مهم، امتحانات و رویدادهای آموزشی دانشگاه</p>
+            <a href="datelearning.html" class="card-btn">مشاهده تقویم</a>
+        </div>
+    </div>-->
+    
+    <div class="command-card">
+        <div class="card-header">
+            <div class="card-icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <h3 class="card-title" style="font-family: parastoo;">سامانه اساتید</h3>
+        </div>
+        <div class="card-body">
+            <p class="card-desc">پنل اختصاصی اساتید برای مدیریت دروس و ارتباط با دانشجویان</p>
+            <a href="samaneAsatid.html" class="card-btn">ورود اساتید</a>
+        </div>
+    </div>
+    
+    <!--<div class="command-card">
+        <div class="card-header">
+            <div class="card-icon">
+                <i class="fas fa-hand-holding-usd"></i>
+            </div>
+            <h3 class="card-title" style="font-family: parastoo;">امور مالی دانشجویی</h3>
+        </div>
+        <div class="card-body">
+            <p class="card-desc">پرداخت شهریه، اطلاع از وضعیت مالی و دریافت فاکتور</p>
+            <a href="omormali.html" class="card-btn">ورود به سامانه</a>
+        </div>
+    </div>-->
+</div>
+
+
+
+<section class="gallery-section">
+    <h2 class="gallery-title">دسترسی سریع به بخش‌های دانشگاه</h2>
+    
+    <div class="gallery-grid">
+        
+        <div class="gallery-item">
+            <a href="samaneAsatid.html" class="gallery-link">
+                <div class="gallery-image" style="background-image: url('آیکون\ فانتزی\ و\ دانشج.png')"></div>
+                <div class="gallery-content">
+                    <h3 class="gallery-item-title">اساتید دانشگاه</h3>
+                    <p class="gallery-item-desc">معرفی و اطلاعات تماس اساتید</p>
+                </div>
+            </a>
+        </div>
+        
+        <div class="gallery-item">
+            <a href="datelearning.html" class="gallery-link">
+                <div class="gallery-image" style="background-image: url('آیکون\ فانتزی\ و\ دانشج\,.png')"></div>
+                <div class="gallery-content">
+                    <h3 class="gallery-item-title">تقویم آموزشی</h3>
+                    <p class="gallery-item-desc">برنامه ترم و تاریخ‌های مهم</p>
+                </div>
+            </a>
+        </div>
+        
+        <div class="gallery-item">
+            <a href="darsi.html" class="gallery-link">
+                <div class="gallery-image" style="background-image: url('آیکون\ فانتزی\ و\ دانشجویی\ درسی\ و\ برنامه\ ها.png')"></div>
+                <div class="gallery-content">
+                    <h3 class="gallery-item-title">درسی و برنامه‌ها</h3>
+                    <p class="gallery-item-desc">لیست دروس و برنامه‌های آموزشی</p>
+                </div>
+            </a>
+        </div>
+        
+        <!--<div class="gallery-item">
+            <a href="research.html" class="gallery-link">
+                <div class="gallery-image" style="background-image: url('img/آیکون\ فانتزی\ و\ دانشجویی\ مرکز\ پژوهش.png')"></div>
+                <div class="gallery-content">
+                    <h3 class="gallery-item-title">مرکز پژوهش</h3>
+                    <p class="gallery-item-desc">پروژه‌ها و فعالیت‌های تحقیقاتی</p>
+                </div>
+            </a>
+        </div>-->
+        
+        <!--<div class="gallery-item">
+            <a href="Azmayeshgaha.html" class="gallery-link">
+                <div class="gallery-image" style="background-image: url('img/آیکون\ فانتزی\ و\ دانشجویی\ بخش\ ازمایشکاها.png')"></div>
+                <div class="gallery-content">
+                    <h3 class="gallery-item-title">آزمایشگاه‌ها</h3>
+                    <p class="gallery-item-desc">امکانات و تجهیزات آزمایشگاهی</p>
+                </div>
+            </a>
+        </div>-->
+        
+        <!--<div class="gallery-item">
+            <a href="workshop.html" class="gallery-link">
+                <div class="gallery-image" style="background-image: url('img/آیکون\ فانتزی\ و\ دانشجویی\ بخش\ کارگاه\ ها\ .png')"></div>
+                <div class="gallery-content">
+                    <h3 class="gallery-item-title">کارگاه‌ها</h3>
+                    <p class="gallery-item-desc">کارگاه‌های آموزشی و مهارتی</p>
+                </div>
+            </a>
+        </div>-->
+        
+        <div class="gallery-item">
+            <a href="samaneomurdaneshjooii.html" class="gallery-link">
+                <div class="gallery-image" style="background-image: url('msg20564674-1951.jpg')"></div>
+                <div class="gallery-content">
+                    <h3 class="gallery-item-title">امور دانشجویان</h3>
+                    <p class="gallery-item-desc">خدمات و پشتیبانی دانشجویی</p>
+                </div>
+            </a>
+        </div>
+        
+        <!--<div class="gallery-item">
+            <a href="omormali.html" class="gallery-link">
+                <div class="gallery-image" style="background-image: url('img/آیکون\ فلت\ و\ رسمی\ برا.png')"></div>
+                <div class="gallery-content">
+                    <h3 class="gallery-item-title">امور مالی</h3>
+                    <p class="gallery-item-desc">پرداخت شهریه و امور مالی</p>
+                </div>
+            </a>
+        </div>-->
+        
+        <!--<div class="gallery-item">
+            <a href="manabeketab.html" class="gallery-link">
+                <div class="gallery-image" style="background-image: url('img/msg20564674-1953.jpg')"></div>
+                <div class="gallery-content">
+                    <h3 class="gallery-item-title">فعالیت‌های فرهنگی</h3>
+                    <p class="gallery-item-desc">برنامه‌ها و انجمن‌های دانشجویی</p>
+                </div>
+            </a>
+        </div>-->
+
+
+        <div class="gallery-item">
+            <a href="aboutus.html" class="gallery-link">
+                <div class="gallery-image" style="background-image: url('آیکون\ فانتزی\ و\ دانشجویی\ هستم.png')"></div>
+                <div class="gallery-content">
+                    <h3 class="gallery-item-title">تماس با ما</h3>
+                    <p class="gallery-item-desc">راه‌های ارتباطی و اطلاعات تماس</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+    </main>
+    
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about" style="border-radius: 20px;">
+                <h3 class="footer-title">درباره سیستم</h3>
+                <p>سیستم مدیریت یکپارچه نیروهای مسلح با آخرین فناوری‌های روز دنیا طراحی شده است تا امکان مدیریت هوشمند و هماهنگ تمامی بخش‌ها را فراهم آورد.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><img src="03.png" style="color: #eee; width: 33px;"></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col footer-links">
+                <h3 class="footer-title">لینک‌های سریع</h3>
+                <ul>
+                    <li><a href="news.html"><i class="fas fa-chevron-left"></i> اخبار و اطلاعیه‌ها</a></li>
+                    <li><a href="upload.html"><i class="fas fa-chevron-left"></i> ارسال عکس</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col footer-contact">
+                <h3 class="footer-title">تماس با ما</h3>
+                <p><i class="fas fa-phone-alt"></i> تلفن: ۱۲۳۴۵-۰۲۱</p>
+                <p><i class="fas fa-envelope"></i> ایمیل: namalom@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> آدرس :</p>
+                <p><i class="fas fa-clock"></i> ساعت کاری: ۷:۳۰ تا ۱۵:۳۰</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p style="font-family: parastoo;">© 1404 - کلیه حقوق این سایت متعلق به مرکز علمی کاربردی شهدای مهندسی نزاجا - بروجرد میباشد</p>
+    <a href="#" class="footer-button">
+        <div class="footer-text">
+            <span>طراحی و توسعه توسط:</span>
+            <span class="developer-name">HAMED YEGANEH NIKO</span>
+        </div>
+        <i class="fas fa-code"></i>
+    </a>
+        </div>
+    </footer>
+    <div class="floating-support">
+    <div class="support-btn">
+        <i class="fas fa-headset"></i>
+    </div>
+    
+    <div class="support-container">
+        <div class="support-header">
+            <h3>LONEZAJA</h3>
+            <p> از طرق کیک روی اپ پیام رسان پشتیبانی ما می توانید ارتباط بگیرید با ما ! </p>
+        </div>
+        
+        <div class="support-body">
+            <div class="messengers">
+                <a href="https://ble.ir/your-channel" target="_blank" class="messenger-btn">
+                    <img src="bale-color.png" style="width: 50px;" >
+                    <span>بله</span>
+                </a>
+                
+                <a href="https://eitaa.com/your-channel" target="_blank" class="messenger-btn">
+                    <img src="eitaa-icon-colorful.png" style="width: 50px;" >
+                    <span>ایتا</span>
+                </a>
+
+            </div>
+            
+            <div class="support-slider">
+                <div class="slider-track">
+                   
+                    <div class="slider-item">
+                        <a href="https://eitaa.com/your-channel" target="_blank">
+                            <img src="eitaa-icon-colorful.png" style="width: 50px;" >
+                            <span>ایتا</span>
+                        </a>
+                    </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div style="opacity: 0.01; position: fixed; bottom: 5px; right: 5px;">
+    <a href="login.html" style="color: #C0C0C0;">.</a>
+</div>
+<script>
+            
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navList = document.querySelector('.nav-list');
+            
+            hamburger.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navList.classList.toggle('active');
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 992) {
+                        hamburger.classList.remove('active');
+                    }
+                });
+            });
+        });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const newsSlides = document.querySelectorAll('.news-slide');
+        const prevBtn = document.querySelector('.slider-prev');
+        const nextBtn = document.querySelector('.slider-next');
+        let currentSlide = 0;
+        
+        function showSlides() {
+            newsSlides.forEach((slide, index) => {
+                if (index >= currentSlide && index < currentSlide + 4) {
+                    slide.style.display = 'block';
+                } else {
+                    slide.style.display = 'none';
+                }
+            });
+        }
+        
+        showSlides();
+        
+        function handleSliderControls() {
+            if (window.innerWidth <= 768) {
+                newsSlides.forEach(slide => {
+                    slide.style.display = 'block';
+                });
+                
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'flex';
+                nextBtn.style.display = 'flex';
+                showSlides();
+                
+                nextBtn.onclick = function() {
+                    if (currentSlide < newsSlides.length - 4) {
+                        currentSlide += 1;
+                        showSlides();
+                    }
+                };
+                
+                prevBtn.onclick = function() {
+                    if (currentSlide > 0) {
+                        currentSlide -= 1;
+                        showSlides();
+                    }
+                };
+            }
+        }
+        
+        handleSliderControls();
+        window.addEventListener('resize', handleSliderControls);
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const slides = document.querySelectorAll('.hero-slide');
+        const indicators = document.querySelectorAll('.slider-indicator');
+        const prevBtn = document.querySelector('.slider-arrow.prev');
+        const nextBtn = document.querySelector('.slider-arrow.next');
+        const progressBar = document.querySelector('.slider-progress');
+        let currentSlide = 0;
+        let slideInterval;
+        let progressInterval;
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+            currentSlide = index;
+            
+            resetProgress();
+        }
+        
+        function nextSlide() {
+            let next = currentSlide + 1;
+            if (next >= slides.length) next = 0;
+            showSlide(next);
+        }
+        
+        function prevSlide() {
+            let prev = currentSlide - 1;
+            if (prev < 0) prev = slides.length - 1;
+            showSlide(prev);
+        }
+        
+        function startProgress() {
+            progressBar.style.width = '0%';
+            clearInterval(progressInterval);
+            
+            progressInterval = setInterval(() => {
+                const width = parseFloat(progressBar.style.width || '0');
+                if (width < 100) {
+                    progressBar.style.width = (width + 0.5) + '%';
+                } else {
+                    clearInterval(progressInterval);
+                    nextSlide();
+                }
+            }, 50);
+        }
+        
+        function resetProgress() {
+            clearInterval(progressInterval);
+            progressBar.style.width = '0%';
+            startProgress();
+        }
+        
+        function startSlider() {
+            slideInterval = setInterval(nextSlide, 6000);
+            startProgress();
+        }
+        
+        function stopSlider() {
+            clearInterval(slideInterval);
+            clearInterval(progressInterval);
+        }
+        
+        nextBtn.addEventListener('click', function() {
+            stopSlider();
+            nextSlide();
+            startSlider();
+        });
+        
+        prevBtn.addEventListener('click', function() {
+            stopSlider();
+            prevSlide();
+            startSlider();
+        });
+        
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', function() {
+                stopSlider();
+                showSlide(index);
+                startSlider();
+            });
+        });
+        
+        const slider = document.querySelector('.hero-slider');
+        slider.addEventListener('mouseenter', stopSlider);
+        slider.addEventListener('mouseleave', startSlider);
+        
+        startSlider();
+    });
+</script>
+<script>
+    
+document.addEventListener('DOMContentLoaded', function() {
+    const supportBtn = document.querySelector('.support-btn');
+    const supportContainer = document.querySelector('.support-container');
+    
+    supportBtn.addEventListener('click', function() {
+        supportContainer.classList.toggle('active');
+    });
+    
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.floating-support')) {
+            supportContainer.classList.remove('active');
+        }
+    });
+    
+    const sliderTrack = document.querySelector('.slider-track');
+    let slideIndex = 0;
+    
+    function autoSlide() {
+        if (sliderTrack) {
+            slideIndex = (slideIndex + 1) % 5;
+            sliderTrack.scrollTo({
+                left: slideIndex * 95,
+                behavior: 'smooth'
+            });
+        }
+    }
+    
+    setInterval(autoSlide, 3000);
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const adminCard = document.querySelector('.command-card[data-admin="true"]');
+    const correctPassword = "LO.NEZAJA2024-2025";
+    const storageKey = "adminAccessGranted";
+    
+    if (localStorage.getItem(storageKey) === "true") {
+        adminCard.classList.add('active');
+        return;
+    }
+    
+    function createPasswordModal() {
+        const modal = document.createElement('div');
+        modal.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            font-family: 'B Nazanin', Tahoma, sans-serif;
+        `;
+        
+        modal.innerHTML = `
+            <div style="background: white; padding: 30px; border-radius: 15px; text-align: center; max-width: 400px; width: 90%;">
+                <h3 style="color: var(--primary-dark); margin-bottom: 20px; font-family: 'Parastoo';">ورود به پورتال مدیریتی</h3>
+                <p style="color: var(--text-gray); margin-bottom: 20px;">لطفاً رمز عبور مدیریتی را وارد کنید:</p>
+                <input type="password" id="adminPassword" style="width: 100%; padding: 12px; border: 2px solid var(--light-accent); border-radius: 8px; margin-bottom: 20px; font-family: 'B Nazanin'; text-align: center;" placeholder="رمز مدیریتی">
+                <button id="submitPassword" style="background: var(--primary-dark); color: white; border: none; padding: 12px 30px; border-radius: 8px; cursor: pointer; font-family: 'B Nazanin'; margin: 5px;">تأیید</button>
+                <button id="cancelPassword" style="background: var(--text-gray); color: white; border: none; padding: 12px 30px; border-radius: 8px; cursor: pointer; font-family: 'B Nazanin'; margin: 5px;">لغو</button>
+                <p id="passwordError" style="color: red; margin-top: 10px; display: none;">رمز وارد شده صحیح نیست!</p>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        const passwordInput = document.getElementById('adminPassword');
+        const submitBtn = document.getElementById('submitPassword');
+        const cancelBtn = document.getElementById('cancelPassword');
+        const errorMsg = document.getElementById('passwordError');
+        
+        setTimeout(() => passwordInput.focus(), 100);
+        
+        submitBtn.addEventListener('click', function() {
+            checkPassword(passwordInput.value, modal);
+        });
+        
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword(passwordInput.value, modal);
+            }
+        });
+        
+        cancelBtn.addEventListener('click', function() {
+            document.body.removeChild(modal);
+        });
+        
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                document.body.removeChild(modal);
+            }
+        });
+    }
+</script>
+<div style="opacity: 0.01; position: fixed; bottom: 5px; right: 5px;">
+    <a href="login.html" style="color: #C0C0C0;">.</a>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const customMenu = document.createElement('div');
+    customMenu.className = 'custom-context-menu';
+    customMenu.innerHTML = `
+        <div class="context-menu-header">
+            <i class="fas fa-lock"></i> منوی سیستم - مرکز آموزش علمی کاربردی
+        </div>
+        
+        <div class="context-menu-item" data-action="back">
+            <div>
+                <i class="fas fa-arrow-right"></i> بازگشت
+            </div>
+            <span class="shortcut-key">Alt+←</span>
+        </div>
+        
+        <div class="context-menu-item" data-action="forward">
+            <div>
+                <i class="fas fa-arrow-left"></i> جلو
+            </div>
+            <span class="shortcut-key">Alt+→</span>
+        </div>
+        
+        <div class="context-menu-item" data-action="refresh">
+            <div>
+                <i class="fas fa-redo"></i> بارگذاری مجدد
+            </div>
+            <span class="shortcut-key">Ctrl+R</span>
+        </div>
+        
+        <div class="context-menu-divider"></div>
+        
+        <div class="context-menu-item" data-action="save">
+            <div>
+                <i class="fas fa-save"></i> ذخیره به عنوان...
+            </div>
+            <span class="shortcut-key">Ctrl+S</span>
+        </div>
+        
+        <div class="context-menu-item" data-action="print">
+            <div>
+                <i class="fas fa-print"></i> چاپ
+            </div>
+            <span class="shortcut-key">Ctrl+P</span>
+        </div>
+        
+        <div class="context-menu-divider"></div>
+        
+        <div class="menu-section">ابزارهای توسعه</div>
+        
+        <div class="context-menu-item inspect-help" data-action="inspect-help">
+            <div>
+                <i class="fas fa-code"></i> راهنمای دسترسی به Inspect
+            </div>
+            <span class="shortcut-key">⚠️ مهم</span>
+        </div>
+        
+        <div class="context-menu-item" data-action="f12">
+            <div>
+                <i class="fas fa-laptop-code"></i> باز کردن Developer Tools
+            </div>
+            <span class="shortcut-key">F12</span>
+        </div>
+        
+        <div class="context-menu-item" data-action="responsive-test">
+            <div>
+                <i class="fas fa-mobile-alt"></i> تست ریسپانسیو
+            </div>
+            <span class="shortcut-key">Ctrl+Shift+M</span>
+        </div>
+        
+        <div class="context-menu-divider"></div>
+        
+        <div class="menu-section">ابزارهای سیستم</div>
+        
+        <div class="context-menu-item" data-action="share">
+            <div>
+                <i class="fas fa-share-alt"></i> اشتراک‌گذاری صفحه
+            </div>
+        </div>
+        
+        <div class="context-menu-item" data-action="translate">
+            <div>
+                <i class="fas fa-language"></i> ترجمه به فارسی
+            </div>
+        </div>
+        
+        <div class="context-menu-divider"></div>
+        
+        <div class="context-menu-item" data-action="contact">
+            <div>
+                <i class="fas fa-envelope"></i> تماس با پشتیبانی
+            </div>
+        </div>
+        
+        <div class="context-menu-item" data-action="about">
+            <div>
+                <i class="fas fa-info-circle"></i> درباره سیستم
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(customMenu);
+    
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        
+        const x = e.clientX;
+        const y = e.clientY;
+        
+        const menuWidth = 260;
+        const menuHeight = customMenu.offsetHeight;
+        const windowWidth = window.innerWidth;
+        const windowHeight = window.innerHeight;
+        
+        let finalX = x;
+        let finalY = y;
+        
+        if (x + menuWidth > windowWidth) {
+            finalX = windowWidth - menuWidth - 10;
+        }
+        
+        if (y + menuHeight > windowHeight) {
+            finalY = windowHeight - menuHeight - 10;
+        }
+        
+        customMenu.style.left = finalX + 'px';
+        customMenu.style.top = finalY + 'px';
+        customMenu.classList.add('active');
+    });
+    
+    document.addEventListener('click', function(e) {
+        if (!customMenu.contains(e.target)) {
+            customMenu.classList.remove('active');
+        }
+    });
+    
+    document.addEventListener('keydown', function(e) {
+        if (e.keyCode === 27) {
+            customMenu.classList.remove('active');
+        }
+        
+        if (e.ctrlKey && e.keyCode === 85) {
+            e.preventDefault();
+            showCustomMessage('❌ مشاهده سورس کد در این سیستم غیرفعال می‌باشد.');
+            return false;
+        }
+        
+        if (e.keyCode === 123) { 
+            console.log('Developer Tools در دسترس است');
+            return true;
+        }
+    });
+    
+    customMenu.addEventListener('click', function(e) {
+        const menuItem = e.target.closest('.context-menu-item');
+        if (!menuItem) return;
+        
+        const action = menuItem.getAttribute('data-action');
+        
+        switch(action) {
+            case 'back':
+                history.back();
+                break;
+                
+            case 'forward':
+                history.forward();
+                break;
+                
+            case 'refresh':
+                location.reload();
+                break;
+                
+            case 'save':
+                try {
+                    const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html'});
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = document.title + '.html';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                } catch (error) {
+                    alert('امکان ذخیره صفحه در این مرورگر وجود ندارد.');
+                }
+                break;
+                
+            case 'print':
+                window.print();
+                break;
+                
+            case 'inspect-help':
+                showInspectHelp();
+                break;
+                
+            case 'f12':
+                showCustomMessage('✅ کلید F12 برای دسترسی به Developer Tools فعال است');
+                break;
+                
+            case 'responsive-test':
+                showResponsiveHelp();
+                break;
+                
+            case 'share':
+                if (navigator.share) {
+                    navigator.share({
+                        title: document.title,
+                        url: window.location.href
+                    });
+                } else {
+                    alert('امکان اشتراک‌گذاری مستقیم در این مرورگر وجود ندارد.');
+                }
+                break;
+                
+            case 'translate':
+                alert('برای ترجمه صفحه به فارسی از افزونه Google Translate استفاده کنید.');
+                break;
+                
+            case 'contact':
+                window.open('aboutus.html', '_blank');
+                break;
+                
+            case 'about':
+                alert('سیستم مدیریت مرکز آموزش علمی کاربردی شهدای مهندسی نزاجا بروجرد\nنسخه 1.0 - توسعه یافته توسط HAMED YEGANEH NIKO');
+                break;
+        }
+        
+        customMenu.classList.remove('active');
+    });
+    
+    function showInspectHelp() {
+        const helpHtml = `
+            <div style="text-align: right; direction: rtl; font-family: 'B Nazanin';">
+                <h3 style="color: #1A3A6F;">🎯 راهنمای دسترسی به Developer Tools</h3>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <h4>📱 روش‌های سریع:</h4>
+                    <p>• <strong>کلید F12</strong> - سریع‌ترین روش</p>
+                    <p>• <strong>Ctrl+Shift+I</strong> - باز کردن Inspector</p>
+                    <p>• <strong>Ctrl+Shift+C</strong> - بررسی عنصر</p>
+                </div>
+                
+                <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <h4>🔧 تست ریسپانسیو:</h4>
+                    <p>• <strong>Ctrl+Shift+M</strong> - حالت Mobile View</p>
+                    <p>• در Developer Tools: آیکون 📱 را کلیک کنید</p>
+                </div>
+                
+                <div style="background: #fff3e0; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <h4>💡 نکته فنی:</h4>
+                    <p>برای لپ‌تاپ‌های نسل جدید (مانند نسل 13)، ممکن است نیاز باشد کلید Fn را همراه F12 فشار دهید.</p>
+                </div>
+            </div>
+        `;
+        
+        showModal('راهنمای Developer Tools', helpHtml);
+    }
+    
+    function showResponsiveHelp() {
+        const helpHtml = `
+            <div style="text-align: right; direction: rtl; font-family: 'B Nazanin';">
+                <h3 style="color: #1A3A6F;">📱 تست ریسپانسیو سایت</h3>
+                
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <h4>🚀 روش سریع:</h4>
+                    <p>1. کلید <strong>F12</strong> را بزنید</p>
+                    <p>2. کلیدهای <strong>Ctrl+Shift+M</strong> را فشار دهید</p>
+                    <p>3. یا آیکون 📱 (موبایل) را کلیک کنید</p>
+                </div>
+                
+                <div style="background: #e8f5e8; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <h4>✅ اندازه‌های استاندارد:</h4>
+                    <p>• موبایل: 360px - 768px</p>
+                    <p>• تبلت: 768px - 1024px</p>
+                    <p>• دسکتاپ: 1024px به بالا</p>
+                </div>
+            </div>
+        `;
+        
+        showModal('تست ریسپانسیو', helpHtml);
+    }
+    
+    function showModal(title, content) {
+        const modal = document.createElement('div');
+        modal.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10002;
+            font-family: 'B Nazanin';
+        `;
+        
+        modal.innerHTML = `
+            <div style="background: white; padding: 25px; border-radius: 15px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #1A3A6F; padding-bottom: 10px;">
+                    <h3 style="color: #1A3A6F; margin: 0;">${title}</h3>
+                    <button id="closeModal" style="background: #ff6b6b; color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer;">×</button>
+                </div>
+                <div>${content}</div>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.body.removeChild(modal);
+        });
+        
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                document.body.removeChild(modal);
+            }
+        });
+    }
+    
+    function showCustomMessage(message) {
+        const existingMsg = document.getElementById('custom-message');
+        if (existingMsg) existingMsg.remove();
+        
+        const messageDiv = document.createElement('div');
+        messageDiv.id = 'custom-message';
+        messageDiv.style.cssText = `
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 10001;
+            font-family: 'B Nazanin';
+            font-size: 13px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+            direction: rtl;
+            border: 2px solid #81c784;
+        `;
+        messageDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+        
+        document.body.appendChild(messageDiv);
+        
+        setTimeout(() => {
+            if (messageDiv.parentNode) {
+                messageDiv.parentNode.removeChild(messageDiv);
+            }
+        }, 3000);
+    }
+});
+</script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const boxes = document.querySelectorAll('.intro-box');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, 200);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            boxes.forEach((box, index) => {
+                box.style.transitionDelay = `${index * 0.2}s`;
+                observer.observe(box);
+            });
+        });
+    </script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="darsi.css">
+    <title>  درسی و برنامه ها   | مرکز آموزش علمی کاربردی شهدای مهندسی نزاجا_بروجرد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .footer-button {
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 11px 12px;
+            background: linear-gradient(135deg, #1A3A6F 0%, #3A6EA5 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            z-index: 1;
+        }
+        
+        .footer-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 114, 255, 0.4);
+            color: #fff;
+        }
+        
+        .footer-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1A3A6F 0%, #4facfe71 100%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+        
+        .footer-button:hover::before {
+            opacity: 1;
+        }
+        
+        .footer-button i {
+            margin-left: 10px;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .footer-button:hover i {
+            transform: translateX(5px) rotate(360deg);
+        }
+        
+        .footer-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+        
+        .developer-name {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 30px rgba(0, 114, 255, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+        }
+        
+        .footer-button {
+            animation: pulse 3s infinite ease-in-out;
+        }
+</style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="img/logo-test-2.png" alt="لوگو سیستم" class="logo-img">
+                <div class="logo-text">
+                    <h1 style="font-family: parastoo;"> مرکز آموزش علمی کاربردی شهدای مهندسی نزاجا_بروجرد</h1>
+                    <p>مرکز علمی کاربردی بروجرد</p>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" style="margin-right: 250px;">
+    <ul class="nav-list">
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-home" style="font-size: 20px; padding-left: 5px;"></i> صفحه اصلی
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-info-circle" style="font-size: 20px; padding-left: 5px;"></i> درباره مرکز
+            </a>
+            <ul class="submenu">
+                <li><a href="aboutus.html"><i class="fas fa-history"></i> تاریخچه و معرفی</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-bullseye"></i> اهداف و ماموریت‌ها</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-file-alt"></i> اساسنامه و مقررات</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-phone"></i> تماس با ما</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-graduation-cap" style="font-size: 20px; padding-left: 5px;"></i> رشته‌های تحصیلی
+            </a>
+            <ul class="submenu">
+                <li><a href="#"><i class="fas fa-laptop-code"></i> مهندسی فناوری اطلاعات</a></li>
+                <li><a href="#"><i class="fas fa-desktop"></i> مهندسی کامپیوتر</a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i> مدیریت کسب و کار</a></li>
+                <li><a href="#"><i class="fas fa-calculator"></i> حسابداری</a></li>
+                <li><a href="#"><i class="fas fa-cogs"></i> رشته‌های فنی و مهندسی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-book" style="font-size: 20px; padding-left: 5px;"></i> امور آموزشی
+            </a>
+            <ul class="submenu">
+                <li><a href="datelearning.html"><i class="fas fa-calendar-alt"></i> تقویم آموزشی</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-clock"></i> برنامه کلاسی</a></li>
+                <li><a href="samaneAsatid.html"><i class="fas fa-user-tie"></i> اساتید و مدرسان</a></li>
+                <li><a href="darsi.html"><i class="fas fa-chart-bar"></i> اعلام نمرات</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-clipboard-list"></i> مقررات آموزشی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-users" style="font-size: 20px; padding-left: 5px;"></i> امور دانشجویی
+            </a>
+            <ul class="submenu">
+                <li><a href="aboutus.html"><i class="fas fa-user-plus"></i> ثبت نام و پذیرش</a></li>
+                <li><a href="aboutus.css"><i class="fas fa-clipboard-check"></i> شرایط و ضوابط</a></li>
+                <li><a href="workshop.html"><i class="fas fa-palette"></i> فعالیت‌های فرهنگی</a></li>
+                <li><a href="manabeketab.html"><i class="fas fa-hand-holding-usd"></i> بورسیه و کمک‌هزینه</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-hands-helping"></i> پشتیبانی دانشجویی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-newspaper" style="font-size: 20px; padding-left: 5px;"></i> اخبار و رویدادها
+            </a>
+            <ul class="submenu">
+                <li><a href="news.html"><i class="fas fa-bullhorn"></i> اخبار مرکز</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-flask"></i> رویدادهای علمی</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-microphone"></i> همایش‌ها و سمینارها</a></li>
+                <li><a href="#"><i class="fas fa-briefcase"></i> فرصت‌های شغلی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-laptop" style="font-size: 20px; padding-left: 5px;"></i> خدمات الکترونیک
+            </a>
+            <ul class="submenu">
+                <li><a href="samaneomurdaneshjooii.html"><i class="fas fa-graduation-cap"></i> سامانه آموزشی</a></li>
+                <li><a href="samaneAsatid.html"><i class="fas fa-chalkboard-teacher"></i> پورتال اساتید</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-file-signature"></i> درخواست‌های اداری</a></li>
+                <li><a href="manabeketab.html"><i class="fas fa-book-open"></i> آرشیو منابع آموزشی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-search" style="font-size: 20px; padding-left: 5px;"></i> پژوهش و فناوری
+            </a>
+            <ul class="submenu">
+                <li><a href="#"><i class="fas fa-file-contract"></i> پایان‌نامه‌ها</a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> مقالات و تحقیقات</a></li>
+                <li><a href="#"><i class="fas fa-trophy"></i> دستاوردهای پژوهشی</a></li>
+                <li><a href="#"><i class="fas fa-lightbulb"></i> کارآفرینی و نوآوری</a></li>
+            </ul>
+        </li>
+    </ul>
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+    </header>
+     <main class="courses-main" style="margin-top: 150px;">
+        <div class="dashboard">
+            <h2 class="section-title">درسی و برنامه‌های آموزشی</h2>
+            
+            <!-- فیلتر و جستجو -->
+            <div class="courses-filter">
+                <div class="search-box">
+                    <input type="text" placeholder="جستجوی درس یا برنامه...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="filter-options">
+                    <select class="filter-select">
+                        <option>همه رشته‌ها</option>
+                        <option>فناوری اطلاعات</option>
+                        <option>کامپیوتر</option>
+                        <option>مدیریت کسب و کار</option>
+                        <option>حسابداری</option>
+                    </select>
+                    
+                    <select class="filter-select">
+                        <option>همه ترم‌ها</option>
+                        <option>ترم اول</option>
+                        <option>ترم دوم</option>
+                        <option>ترم سوم</option>
+                        <option>ترم چهارم</option>
+                    </select>
+                    
+                    <select class="filter-select">
+                        <option>همه وضعیت‌ها</option>
+                        <option>فعال</option>
+                        <option>آتی</option>
+                        <option>گذرانده شده</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-code">IT-101</div>
+                        <h3 class="course-title">مبانی فناوری اطلاعات</h3>
+                        <span class="course-credits">3 واحد</span>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-info">
+                            <p class="course-desc">آشنایی با مفاهیم پایه فناوری اطلاعات، سخت‌افزار، نرم‌افزار و شبکه‌های کامپیوتری</p>
+                            <div class="course-details">
+                                <div class="course-detail">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>دکتر احمدی</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>سه‌شنبه ۱۰:۰۰-۱۲:۰۰</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-building"></i>
+                                    <span>سالن کنفرانس</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <span class="course-status status-active">در حال برگزاری</span>
+                            <a href="#" class="course-action">مشاهده جزئیات <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-code">CS-201</div>
+                        <h3 class="course-title">برنامه‌نویسی پیشرفته</h3>
+                        <span class="course-credits">4 واحد</span>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-info">
+                            <p class="course-desc">آموزش مفاهیم پیشرفته برنامه‌نویسی شیءگرا و پیاده‌سازی پروژه‌های عملی</p>
+                            <div class="course-details">
+                                <div class="course-detail">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>دکتر رضایی</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>یکشنبه ۱۴:۰۰-۱۶:۰۰</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-building"></i>
+                                    <span>آزمایشگاه نرم‌افزار</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <span class="course-status status-upcoming">شروع به زودی</span>
+                            <a href="#" class="course-action">مشاهده جزئیات <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-code">MG-301</div>
+                        <h3 class="course-title">مدیریت پروژه</h3>
+                        <span class="course-credits">3 واحد</span>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-info">
+                            <p class="course-desc">آموزش روش‌های برنامه‌ریزی، اجرا و کنترل پروژه‌های فناوری اطلاعات</p>
+                            <div class="course-details">
+                                <div class="course-detail">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>دکتر محمدی</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>دوشنبه ۸:۰۰-۱۰:۰۰</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-building"></i>
+                                    <span>اتاق ۳۰۴</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <span class="course-status status-completed">گذرانده شده</span>
+                            <a href="#" class="course-action">مشاهده جزئیات <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-code">DB-202</div>
+                        <h3 class="course-title">پایگاه داده‌ها</h3>
+                        <span class="course-credits">3 واحد</span>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-info">
+                            <p class="course-desc">مفاهیم پایگاه داده، طراحی و پیاده‌سازی بانک‌های اطلاعاتی رابطه‌ای</p>
+                            <div class="course-details">
+                                <div class="course-detail">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>دکتر حسینی</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>چهارشنبه ۱۶:۰۰-۱۸:۰۰</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-building"></i>
+                                    <span>آزمایشگاه پایگاه داده</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <span class="course-status status-active">در حال برگزاری</span>
+                            <a href="#" class="course-action">مشاهده جزئیات <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-code">WEB-205</div>
+                        <h3 class="course-title">برنامه‌نویسی وب</h3>
+                        <span class="course-credits">4 واحد</span>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-info">
+                            <p class="course-desc">آموزش تکنولوژی‌های وب شامل HTML5, CSS3, JavaScript و فریمورک‌های front-end</p>
+                            <div class="course-details">
+                                <div class="course-detail">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>دکتر کریمی</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>پنجشنبه ۱۰:۰۰-۱۳:۰۰</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-building"></i>
+                                    <span>آزمایشگاه وب</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <span class="course-status status-upcoming">شروع به زودی</span>
+                            <a href="#" class="course-action">مشاهده جزئیات <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-code">NS-104</div>
+                        <h3 class="course-title">امنیت شبکه</h3>
+                        <span class="course-credits">3 واحد</span>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-info">
+                            <p class="course-desc">مبانی امنیت اطلاعات، تهدیدات امنیتی و روش‌های محافظت از شبکه‌های کامپیوتری</p>
+                            <div class="course-details">
+                                <div class="course-detail">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>دکتر امینی</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>شنبه ۱۴:۰۰-۱۶:００</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-building"></i>
+                                    <span>اتاق ۲۰۶</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <span class="course-status status-active">در حال برگزاری</span>
+                            <a href="#" class="course-action">مشاهده جزئیات <i class="fas fa-arrow-left"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="programs-section">
+                <h2 class="section-title">برنامه‌های آموزشی دانشگاه</h2>
+                
+                <div class="programs-container">
+                    <div class="program-tabs">
+                        <div class="program-tab active" data-tab="workshops">کارگاه‌های آموزشی</div>
+                        <div class="program-tab" data-tab="seminars">همایش‌ها و سمینارها</div>
+                        <div class="program-tab" data-tab="events">رویدادهای علمی</div>
+                    </div>
+                    
+                    <div class="program-content active" id="workshops">
+                        <div class="program-list">
+                            <div class="program-item">
+                                <div class="program-date">۱۵ شهریور 1404 - ۱۰:۰۰ تا ۱۳:۰۰</div>
+                                <h3 class="program-title">کارگاه امنیت سایبری</h3>
+                                <p class="program-desc">آموزش مفاهیم پایه امنیت سایبری و روش‌های محافظت از داده‌ها در فضای مجازی</p>
+                            </div>
+                            
+                            <div class="program-item">
+                                <div class="program-date">۲۲ شهریور 1404 - ۱۴:۰۰ تا ۱۷:۰۰</div>
+                                <h3 class="program-title">کارگاه برنامه‌نویسی پایتون</h3>
+                                <p class="program-desc">آموزش مقدماتی تا پیشرفته زبان برنامه‌نویسی پایتون و کاربردهای آن</p>
+                            </div>
+                            
+                            <div class="program-item">
+                                <div class="program-date">۵ مهر 1404 - ۹:۰۰ تا ۱۲:۰۰</div>
+                                <h3 class="program-title">کارگاه طراحی رابط کاربری</h3>
+                                <p class="program-desc">اصول طراحی UX/UI و ابزارهای مدرن برای طراحی تجربه کاربری بهتر</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="program-content" id="seminars">
+                        <div class="program-list">
+                            <div class="program-item">
+                                <div class="program-date">۱۰ مهر 1404 - ۱۶:۰۰ تا ۱۸:۰۰</div>
+                                <h3 class="program-title">سمینار آینده فناوری اطلاعات</h3>
+                                <p class="program-desc">بررسی روندهای آینده در حوزه فناوری اطلاعات و تاثیر آن بر صنایع مختلف</p>
+                            </div>
+                            
+                            <div class="program-item">
+                                <div class="program-date">۲۵ مهر 1404 - ۱۵:۰۰ تا ۱۷:۰۰</div>
+                                <h3 class="program-title">همایش کارآفرینی دیجیتال</h3>
+                                <p class="program-desc">فرصت‌های کارآفرینی در فضای دیجیتال و روش‌های راه‌اندازی استارتاپ</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="program-content" id="events">
+                        <div class="program-list">
+                            <div class="program-item">
+                                <div class="program-date">۵ آذر 1404 - ۸:۰۰ تا ۱۶:۰۰</div>
+                                <h3 class="program-title">بازدید از مرکز داده</h3>
+                                <p class="program-desc">بازدید علمی از مرکز داده پیشرفته و آشنایی با infrastructure شبکه</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h2 class="section-title">آمار آموزشی دانشگاه</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="stat-number">20</div>
+                        <div class="stat-label">درس ارائه شده</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-number">17</div>
+                        <div class="stat-label">استاد و مدرس</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-number">300</div>
+                        <div class="stat-label">دانشجو</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">رویداد آموزشی</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <h3 class="footer-title">درباره سیستم</h3>
+                <p>سیستم مدیریت یکپارچه نیروهای مسلح با آخرین فناوری‌های روز دنیا طراحی شده است تا امکان مدیریت هوشمند و هماهنگ تمامی بخش‌ها را فراهم آورد.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><img src="img/03.png" style="color: #eee; width: 33px;"></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col footer-links">
+                <h3 class="footer-title">لینک‌های سریع</h3>
+                <ul>
+                    <li><a href="news.html"><i class="fas fa-chevron-left"></i> اخبار و اطلاعیه‌ها</a></li>
+                    <li><a href="upload.html"><i class="fas fa-chevron-left"></i> ارسال عکس</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col footer-contact">
+                <h3 class="footer-title">تماس با ما</h3>
+                <p><i class="fas fa-phone-alt"></i> تلفن: ۱۲۳۴۵-۰۲۱</p>
+                <p><i class="fas fa-envelope"></i> ایمیل: namalom@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> آدرس :</p>
+                <p><i class="fas fa-clock"></i> ساعت کاری: ۷:۳۰ تا ۱۵:۳۰</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p style="font-family: parastoo;">© 1404 - کلیه حقوق این سایت متعلق به مرکز علمی کاربردی شهدای مهندسی نزاجا - بروجرد میباشد</p>
+    <a href="#" class="footer-button">
+        <div class="footer-text">
+            <span>طراحی و توسعه توسط:</span>
+            <span class="developer-name">HAMED YEGANEH NIKO</span>
+        </div>
+        <i class="fas fa-code"></i>
+    </a>
+        </div>
+    </footer>
+    <div class="floating-support">
+    <div class="support-btn">
+        <i class="fas fa-headset"></i>
+    </div>
+    
+    <div class="support-container">
+        <div class="support-header">
+            <h3>LONEZAJA</h3>
+            <p> از طرق کیک روی اپ پیام رسان پشتیبانی ما می توانید ارتباط بگیرید با ما ! </p>
+        </div>
+        
+        <div class="support-body">
+            <div class="messengers">
+                <a href="https://ble.ir/your-channel" target="_blank" class="messenger-btn">
+                    <img src="bale-color.png" style="width: 50px;" >
+                    <span>بله</span>
+                </a>
+                
+                <a href="https://eitaa.com/your-channel" target="_blank" class="messenger-btn">
+                    <img src="eitaa-icon-colorful.png" style="width: 50px;" >
+                    <span>ایتا</span>
+                </a>
+
+            </div>
+            
+            <div class="support-slider">
+                <div class="slider-track">
+                   
+                    <div class="slider-item">
+                        <a href="https://eitaa.com/your-channel" target="_blank">
+                            <img src="eitaa-icon-colorful.png" style="width: 50px;" >
+                            <span>ایتا</span>
+                        </a>
+                    </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+<style>
+    /* استایل پشتیبانی شناور */
+.floating-support {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 9999;
+}
+
+.support-btn {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(26, 58, 111, 0.5);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.support-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(26, 58, 111, 0.7);
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(58, 110, 165, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0);
+    }
+}
+
+.support-container {
+    position: absolute;
+    bottom: 90px;
+    left: 0;
+    width: 300px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: none;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.support-container.active {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.support-header {
+    background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.support-header h3 {
+    font-family: 'Parastoo';
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.support-header p {
+    font-family: 'B Nazanin';
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.support-body {
+    padding: 20px;
+}
+
+.messengers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.messenger-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    font-family: 'B Nazanin';
+    text-align: center;
+}
+
+.messenger-btn:hover {
+    background: var(--secondary-blue);
+    color: white;
+    transform: translateY(-5px);
+}
+
+.messenger-btn i {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.messenger-btn span {
+    font-size: 0.85rem;
+}
+
+.support-slider {
+    background: var(--light-accent);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 15px;
+    padding: 5px 0;
+}
+
+.slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slider-item {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+    width: 80px;
+    text-align: center;
+}
+
+.slider-item a {
+    display: block;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.slider-item a:hover {
+    transform: scale(1.1);
+}
+
+.slider-item i {
+    font-size: 30px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.slider-item span {
+    font-family: 'B Nazanin';
+    font-size: 0.75rem;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .floating-support {
+        bottom: 20px;
+        left: 20px;
+    }
+    
+    .support-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+    
+    .support-container {
+        width: 280px;
+        left: -100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-support {
+        bottom: 15px;
+        left: 15px;
+    }
+    
+    .support-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 18px;
+    }
+    
+    .support-container {
+        width: 260px;
+        left: -110px;
+    }
+    
+    .messengers {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<script>
+    
+document.addEventListener('DOMContentLoaded', function() {
+    const supportBtn = document.querySelector('.support-btn');
+    const supportContainer = document.querySelector('.support-container');
+    
+    supportBtn.addEventListener('click', function() {
+        supportContainer.classList.toggle('active');
+    });
+    
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.floating-support')) {
+            supportContainer.classList.remove('active');
+        }
+    });
+    
+    const sliderTrack = document.querySelector('.slider-track');
+    let slideIndex = 0;
+    
+    function autoSlide() {
+        if (sliderTrack) {
+            slideIndex = (slideIndex + 1) % 5;
+            sliderTrack.scrollTo({
+                left: slideIndex * 95,
+                behavior: 'smooth'
+            });
+        }
+    }
+    
+    setInterval(autoSlide, 3000);
+});
+</script>
+    <script src="script.js"></script>
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.program-tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('.program-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            const searchInput = document.querySelector('.search-box input');
+            const filterSelects = document.querySelectorAll('.filter-select');
+            const courseCards = document.querySelectorAll('.course-card');
+            
+            function filterCourses() {
+                const searchText = searchInput.value.toLowerCase();
+                const fieldValue = filterSelects[0].value;
+                const termValue = filterSelects[1].value;
+                const statusValue = filterSelects[2].value;
+                
+                courseCards.forEach(card => {
+                    const title = card.querySelector('.course-title').textContent.toLowerCase();
+                    const code = card.querySelector('.course-code').textContent.toLowerCase();
+                    const status = card.querySelector('.course-status').textContent;
+                    
+                    const matchesSearch = title.includes(searchText) || code.includes(searchText);
+                    const matchesField = fieldValue === 'همه رشته‌ها' || true; 
+                    const matchesTerm = termValue === 'همه ترم‌ها' || true;  
+                    const matchesStatus = statusValue === 'همه وضعیت‌ها' || 
+                                        (statusValue === 'فعال' && status === 'در حال برگزاری') ||
+                                        (statusValue === 'آتی' && status === 'شروع به زودی') ||
+                                        (statusValue === 'گذرانده شده' && status === 'گذرانده شده');
+                    
+                    if (matchesSearch && matchesField && matchesTerm && matchesStatus) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            searchInput.addEventListener('input', filterCourses);
+            filterSelects.forEach(select => {
+                select.addEventListener('change', filterCourses);
+            });
+        });
+    </script>
+<script>
+            
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navList = document.querySelector('.nav-list');
+            
+            hamburger.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navList.classList.toggle('active');
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 992) {
+                        hamburger.classList.remove('active');
+                    }
+                });
+            });
+        });
+</script>
+</body>
+</html>

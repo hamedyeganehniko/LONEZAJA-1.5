@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه خبر</title>
+    <style>
+        :root {
+            --dark-blue: #1a365d;
+            --sky-blue: #4299e1;
+            --white: #ffffff;
+            --light-bg: #f7fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--white);
+        }
+        
+        .slider-container {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+        
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slide-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: linear-gradient(transparent, rgba(26, 54, 93, 0.8));
+            color: var(--white);
+            padding: 20px;
+        }
+        
+        .slide-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .slider-nav {
+            position: absolute;
+            bottom: 20px;
+            right: 50%;
+            transform: translateX(50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .slider-dot.active {
+            background-color: var(--sky-blue);
+        }
+        
+        .news-content {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .news-title {
+            color: var(--dark-blue);
+            font-size: 28px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--sky-blue);
+            padding-bottom: 10px;
+        }
+        
+        .news-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .news-text {
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .news-text p {
+            margin-bottom: 15px;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--sky-blue);
+            color: var(--white);
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            margin-bottom: 30px;
+        }
+        
+        .back-btn:hover {
+            background-color: var(--dark-blue);
+        }
+        
+        .back-btn i {
+            font-size: 18px;
+        }
+        
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .slider-container {
+                height: 300px;
+            }
+            
+            .news-title {
+                font-size: 24px;
+            }
+            
+            .news-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <main class="container">
+        <a href="index.html" class="back-btn">
+            <i>←</i>
+            بازگشت به صفحه اصلی
+        </a>
+        
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slide">
+                    <img src="image (2).jpg" alt="تصویر خبر">
+                    <div class="slide-overlay">
+                        <h3 class="slide-title">برگزاری نشست تبیین اندیشه‌های امام خمینی(ره) در دانشگاه جامع علمی کاربردی لرستان</h3>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="image (3).jpg" alt="تصویر خبر">
+                    <div class="slide-overlay">
+                        <h3 class="slide-title">برگزاری نشست تبیین اندیشه‌های امام خمینی(ره) در دانشگاه جامع علمی کاربردی لرستان</h3>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="image (4).jpg" alt="تصویر خبر">
+                    <div class="slide-overlay">
+                        <h3 class="slide-title">برگزاری نشست تبیین اندیشه‌های امام خمینی(ره) در دانشگاه جامع علمی کاربردی لرستان</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-nav">
+                <div class="slider-dot active" data-index="0"></div>
+                <div class="slider-dot" data-index="1"></div>
+                <div class="slider-dot" data-index="2"></div>
+            </div>
+        </div>
+        
+        <div class="news-content">
+            <h1 class="news-title">برگزاری نشست تبیین اندیشه‌های امام خمینی(ره) در دانشگاه جامع علمی کاربردی لرستان</h1>
+            <div class="news-meta">
+                <!--<span>تاریخ: 1404/05/07
+                </span>-->
+                <span>منبع : دانشگاه جامع علمی کاربردی </span>
+            </div>
+            <div class="news-text">
+            <p> به مناسبت بزرگداشت سالگرد ارتحال ملکوتی بنیان‌گذار کبیر انقلاب اسلامی ایران، با حضور رئیس دفاتر نهاد نمایندگی مقام معظم رهبری در دانشگاه‌های لرستان، نشست بصیرتی با موضوع تبیین اندیشه‌های امام خمینی(ره) در واحد استان لرستان برگزارشد.
+
+به گزارش روابط عمومی دانشگاه جامع علمی کاربردی استان لرستان، این نشست بصیرتی که با حضور مدرسان و دانشجویان در سالن جلسات واحد استانی برگزارشد، حجت الاسلام والمسلمین دکتر مویدی، رئیس دفاتر نهاد نمایندگی مقام معظم رهبری در دانشگاه‌های لرستان، به واکاوی ابعاد شخصیتی و سلوک معنوی حضرت امام خمینی (ره) پرداخت.
+وی ایستادگی حضرت امام خمینی(ره) در برابر انحرافات را از ویژگی‌های مهم شخصیتی ایشان برشمرد و افزود: امام خمینی(ره) به هیچ عنوان اهل کوتاه آمدن در برابر دشمن و انحرافات نبودند. حجت الاسلام والمسلمین دکتر مویدی با بیان اینکه انقلاب اسلامی ایران دریک مسیر پرعناد همچنان باصلابت در حال حرکت است، گفت: درس مهم حضرت امام(ره) برای همه، دشمن‌شناسی است و ما همیشه باید به این نکته‌ مهم توجه داشته باشیم که دشمن هیچ‌گاه خواهان قوی بودن ایران اسلامی نیست.
+در ابتدای این جلسه نیز حجت الاسلام والمسلمین مرادی، رابط دفترنهاد این دانشگاه و دکتر محمدرضا جعفری رئیس واحد استانی به تبیین شخصیت امام خمینی(ره) پرداختند. درادامه این نشست، مدرسان و دانشجویان سوالات و نقطه‌نظرت خود را پیرامون موضوع نشست مطرح کردند.
+غباروبی و عطرافشانی گلزار شهدای خرم آباد و برگزاری مسابقه کتابخوانی وصیت نامه امام خمینی (ره) ویژه کارکنان، مدرسان و دانشجویان از دیگر برنامه‌های این دانشگاه به مناسبت بزرگداشت سالگرد رحلت امام راحل بود. </p>
+            </div>
+        </div>
+    </main>
+
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.querySelector('.slider');
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            let currentSlide = 0;
+            const slideCount = slides.length;
+            
+            function goToSlide(index) {
+                if (index < 0) index = slideCount - 1;
+                if (index >= slideCount) index = 0;
+                
+                slider.style.transform = `translateX(-${index * 100}%)`;
+                
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[index].classList.add('active');
+                
+                currentSlide = index;
+            }
+            
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    goToSlide(index);
+                });
+            });
+            
+            setInterval(() => {
+                goToSlide(currentSlide + 1);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

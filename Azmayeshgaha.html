@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Azmayeshgaha.css">
+    <title> مرکز پژوهشی   | مرکز آموزش علمی کاربردی شهدای مهندسی نزاجا_بروجرد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .footer-button {
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 11px 12px;
+            background: linear-gradient(135deg, #1A3A6F 0%, #3A6EA5 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            z-index: 1;
+        }
+        
+        .footer-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 114, 255, 0.4);
+            color: #fff;
+        }
+        
+        .footer-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1A3A6F 0%, #4facfe71 100%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+        
+        .footer-button:hover::before {
+            opacity: 1;
+        }
+        
+        .footer-button i {
+            margin-left: 10px;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .footer-button:hover i {
+            transform: translateX(5px) rotate(360deg);
+        }
+        
+        .footer-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+        
+        .developer-name {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 30px rgba(0, 114, 255, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 20px rgba(0, 114, 255, 0.2);
+            }
+        }
+        
+        .footer-button {
+            animation: pulse 3s infinite ease-in-out;
+        }
+</style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="img/logo-test-2.png" alt="لوگو سیستم" class="logo-img">
+                <div class="logo-text">
+                    <h1 style="font-family: parastoo;"> مرکز آموزش علمی کاربردی شهدای مهندسی نزاجا_بروجرد</h1>
+                    <p>مرکز علمی کاربردی بروجرد</p>
+                </div>
+            </div>
+        </div>
+        <nav class="main-nav" style="margin-right: 250px;">
+    <ul class="nav-list">
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-home" style="font-size: 20px; padding-left: 5px;"></i> صفحه اصلی
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-info-circle" style="font-size: 20px; padding-left: 5px;"></i> درباره مرکز
+            </a>
+            <ul class="submenu">
+                <li><a href="aboutus.html"><i class="fas fa-history"></i> تاریخچه و معرفی</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-bullseye"></i> اهداف و ماموریت‌ها</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-file-alt"></i> اساسنامه و مقررات</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-phone"></i> تماس با ما</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-graduation-cap" style="font-size: 20px; padding-left: 5px;"></i> رشته‌های تحصیلی
+            </a>
+            <ul class="submenu">
+                <li><a href="#"><i class="fas fa-laptop-code"></i> مهندسی فناوری اطلاعات</a></li>
+                <li><a href="#"><i class="fas fa-desktop"></i> مهندسی کامپیوتر</a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i> مدیریت کسب و کار</a></li>
+                <li><a href="#"><i class="fas fa-calculator"></i> حسابداری</a></li>
+                <li><a href="#"><i class="fas fa-cogs"></i> رشته‌های فنی و مهندسی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-book" style="font-size: 20px; padding-left: 5px;"></i> امور آموزشی
+            </a>
+            <ul class="submenu">
+                <li><a href="datelearning.html"><i class="fas fa-calendar-alt"></i> تقویم آموزشی</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-clock"></i> برنامه کلاسی</a></li>
+                <li><a href="samaneAsatid.html"><i class="fas fa-user-tie"></i> اساتید و مدرسان</a></li>
+                <li><a href="darsi.html"><i class="fas fa-chart-bar"></i> اعلام نمرات</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-clipboard-list"></i> مقررات آموزشی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-users" style="font-size: 20px; padding-left: 5px;"></i> امور دانشجویی
+            </a>
+            <ul class="submenu">
+                <li><a href="aboutus.html"><i class="fas fa-user-plus"></i> ثبت نام و پذیرش</a></li>
+                <li><a href="aboutus.css"><i class="fas fa-clipboard-check"></i> شرایط و ضوابط</a></li>
+                <li><a href="workshop.html"><i class="fas fa-palette"></i> فعالیت‌های فرهنگی</a></li>
+                <li><a href="manabeketab.html"><i class="fas fa-hand-holding-usd"></i> بورسیه و کمک‌هزینه</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-hands-helping"></i> پشتیبانی دانشجویی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-newspaper" style="font-size: 20px; padding-left: 5px;"></i> اخبار و رویدادها
+            </a>
+            <ul class="submenu">
+                <li><a href="news.html"><i class="fas fa-bullhorn"></i> اخبار مرکز</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-flask"></i> رویدادهای علمی</a></li>
+                <li><a href="datelearning.html"><i class="fas fa-microphone"></i> همایش‌ها و سمینارها</a></li>
+                <li><a href="#"><i class="fas fa-briefcase"></i> فرصت‌های شغلی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-laptop" style="font-size: 20px; padding-left: 5px;"></i> خدمات الکترونیک
+            </a>
+            <ul class="submenu">
+                <li><a href="samaneomurdaneshjooii.html"><i class="fas fa-graduation-cap"></i> سامانه آموزشی</a></li>
+                <li><a href="samaneAsatid.html"><i class="fas fa-chalkboard-teacher"></i> پورتال اساتید</a></li>
+                <li><a href="aboutus.html"><i class="fas fa-file-signature"></i> درخواست‌های اداری</a></li>
+                <li><a href="manabeketab.html"><i class="fas fa-book-open"></i> آرشیو منابع آموزشی</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" style="font-family: parastoo;">
+                <i class="fas fa-search" style="font-size: 20px; padding-left: 5px;"></i> پژوهش و فناوری
+            </a>
+            <ul class="submenu">
+                <li><a href="#"><i class="fas fa-file-contract"></i> پایان‌نامه‌ها</a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> مقالات و تحقیقات</a></li>
+                <li><a href="#"><i class="fas fa-trophy"></i> دستاوردهای پژوهشی</a></li>
+                <li><a href="#"><i class="fas fa-lightbulb"></i> کارآفرینی و نوآوری</a></li>
+            </ul>
+        </li>
+    </ul>
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+    </header>
+
+    <main class="labs-main">
+        <div class="dashboard">
+            <h2 class="section-title">آزمایشگاه‌های دانشگاه</h2>
+            
+
+            <!-- فیلتر و جستجو -->
+            <div class="labs-filter" style="margin-top: 100px;">
+                <div class="search-box">
+                    <input type="text" placeholder="جستجوی آزمایشگاه یا تجهیزات...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="filter-options">
+                    <select class="filter-select">
+                        <option>همه دپارتمان‌ها</option>
+                        <option>فناوری اطلاعات</option>
+                        <option>کامپیوتر</option>
+                        <option>برق و الکترونیک</option>
+                        <option>مکانیک</option>
+                    </select>
+                    
+                    <select class="filter-select">
+                        <option>همه وضعیت‌ها</option>
+                        <option>دسترس‌پذیر</option>
+                        <option>رزرو شده</option>
+                        <option>در حال تعمیر</option>
+                    </select>
+                    
+                    <select class="filter-select">
+                        <option>مرتب‌سازی بر اساس</option>
+                        <option>نام</option>
+                        <option>ظرفیت</option>
+                        <option>محبوبیت</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="labs-grid">
+                <!-- آزمایشگاه ۱ -->
+                <div class="lab-card">
+                    <div class="lab-header">
+                        <div class="lab-code">LAB-IT-01</div>
+                        <h3 class="lab-title">آزمایشگاه شبکه‌های کامپیوتری</h3>
+                        <span class="lab-category">فناوری اطلاعات</span>
+                    </div>
+                    <div class="lab-body">
+                        <div class="lab-info">
+                            <p class="lab-desc">آزمایشگاه مجهز به آخرین تجهیزات شبکه برای آموزش و research در زمینه شبکه‌های کامپیوتری و امنیت سایبری</p>
+                            <div class="lab-details">
+                                <div class="lab-detail">
+                                    <i class="fas fa-user"></i>
+                                    <span>ظرفیت: ۲۵ نفر</span>
+                                </div>
+                                <div class="lab-detail">
+                                    <i class="fas fa-microchip"></i>
+                                    <span>۳۰ سیستم کامپیوتری</span>
+                                </div>
+                                <div class="lab-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>ساختمان فناوری اطلاعات، طبقه ۲</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- آزمایشگاه ۲ -->
+                <div class="lab-card">
+                    <div class="lab-header">
+                        <div class="lab-code">LAB-CS-02</div>
+                        <h3 class="lab-title">آزمایشگاه هوش مصنوعی</h3>
+                        <span class="lab-category">کامپیوتر</span>
+                    </div>
+                    <div class="lab-body">
+                        <div class="lab-info">
+                            <p class="lab-desc">آزمایشگاه تخصصی هوش مصنوعی با سیستم‌های پردازش گرافیکی پیشرفته برای آموزش و پژوهش در زمینه یادگیری ماشین</p>
+                            <div class="lab-details">
+                                <div class="lab-detail">
+                                    <i class="fas fa-user"></i>
+                                    <span>ظرفیت:  نفر</span>
+                                </div>
+                                <div class="lab-detail">
+                                    <i class="fas fa-microchip"></i>
+                                    <span>۱۵ سیستم با GPU قوی</span>
+                                </div>
+                                <div class="lab-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>ساختمان کامپیوتر، طبقه ۳</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- آزمایشگاه ۳ -->
+                <div class="lab-card">
+                    <div class="lab-header">
+                        <div class="lab-code">LAB-EE-01</div>
+                        <h3 class="lab-title">آزمایشگاه الکترونیک</h3>
+                        <span class="lab-category">برق و الکترونیک</span>
+                    </div>
+                    <div class="lab-body">
+                        <div class="lab-info">
+                            <p class="lab-desc">آزمایشگاه مجهز به انواع اسیلوسکوپ، مولتی‌متر، منبع تغذیه و سایر تجهیزات مورد نیاز برای آزمایش‌های الکترونیکی</p>
+                            <div class="lab-details">
+                                <div class="lab-detail">
+                                    <i class="fas fa-user"></i>
+                                    <span>ظرفیت:  نفر</span>
+                                </div>
+                                <div class="lab-detail">
+                                    <i class="fas fa-tools"></i>
+                                    <span>۱۲ ایستگاه کاری</span>
+                                </div>
+                                <div class="lab-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>ساختمان برق، طبقه ۱</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- آزمایشگاه ۴ -->
+                <div class="lab-card">
+                    <div class="lab-header">
+                        <div class="lab-code">LAB-ME-03</div>
+                        <h3 class="lab-title">آزمایشگاه رباتیک</h3>
+                        <span class="lab-category">مکانیک</span>
+                    </div>
+                    <div class="lab-body">
+                        <div class="lab-info">
+                            <p class="lab-desc">آزمایشگاه تخصصی رباتیک با انواع بازوهای رباتیک، قطعات مکانیکی و الکترونیکی برای طراحی و ساخت ربات</p>
+                            <div class="lab-details">
+                                <div class="lab-detail">
+                                    <i class="fas fa-user"></i>
+                                    <span>ظرفیت:  نفر</span>
+                                </div>
+                                <div class="lab-detail">
+                                    <i class="fas fa-cogs"></i>
+                                    <span>۸ ایستگاه رباتیک</span>
+                                </div>
+                                <div class="lab-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>ساختمان مکانیک، طبقه ۲</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- آزمایشگاه ۵ -->
+                <div class="lab-card">
+                    <div class="lab-header">
+                        <div class="lab-code">LAB-IT-04</div>
+                        <h3 class="lab-title">آزمایشگاه پایگاه داده</h3>
+                        <span class="lab-category">فناوری اطلاعات</span>
+                    </div>
+                    <div class="lab-body">
+                        <div class="lab-info">
+                            <p class="lab-desc">آزمایشگاه تخصصی پایگاه داده با سرورهای قوی و نرم‌افزارهای مدیریت دیتابیس برای آموزش مفاهیم پیشرفته</p>
+                            <div class="lab-details">
+                                <div class="lab-detail">
+                                    <i class="fas fa-user"></i>
+                                    <span>ظرفیت:  نفر</span>
+                                </div>
+                                <div class="lab-detail">
+                                    <i class="fas fa-server"></i>
+                                    <span>۵ سرور اختصاصی</span>
+                                </div>
+                                <div class="lab-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>ساختمان فناوری اطلاعات، طبقه ۱</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- آزمایشگاه ６ -->
+                <div class="lab-card">
+                    <div class="lab-header">
+                        <div class="lab-code">LAB-CS-05</div>
+                        <h3 class="lab-title">آزمایشگاه واقعیت مجازی</h3>
+                        <span class="lab-category">کامپیوتر</span>
+                    </div>
+                    <div class="lab-body">
+                        <div class="lab-info">
+                            <p class="lab-desc">آزمایشگاه پیشرفته واقعیت مجازی و augmented reality با هدست‌های Oculus، HTC Vive و تجهیزات motion tracking</p>
+                            <div class="lab-details">
+                                <div class="lab-detail">
+                                    <i class="fas fa-user"></i>
+                                    <span>ظرفیت:  نفر</span>
+                                </div>
+                                <div class="lab-detail">
+                                    <i class="fas fa-vr-cardboard"></i>
+                                    <span>۶ ایستگاه VR</span>
+                                </div>
+                                <div class="lab-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>ساختمان کامپیوتر، طبقه ۴</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بخش تجهیزات آزمایشگاهی -->
+            <div class="equipment-section">
+                <h2 class="section-title">تجهیزات آزمایشگاهی</h2>
+                
+                <div class="equipment-container">
+                    <div class="equipment-tabs">
+                        <div class="equipment-tab active" data-tab="it">فناوری اطلاعات</div>
+                        <div class="equipment-tab" data-tab="electronics">الکترونیک</div>
+                        <div class="equipment-tab" data-tab="robotics">رباتیک</div>
+                    </div>
+                    
+                    <div class="equipment-content active" id="it">
+                        <div class="equipment-list">
+                            <div class="equipment-item">
+                                <div class="equipment-icon">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <h3 class="equipment-title">سرورهای Dell PowerEdge</h3>
+                                <p class="equipment-desc">سرورهای پرسرعت با پردازنده‌های Xeon و حافظه SSD برای پردازش‌های سنگین</p>
+                            </div>
+                            
+                            <div class="equipment-item">
+                                <div class="equipment-icon">
+                                    <i class="fas fa-network-wired"></i>
+                                </div>
+                                <h3 class="equipment-title">سوئیچ‌های سیسکو</h3>
+                                <p class="equipment-desc">سوئیچ‌های شبکه enterprise-grade برای شبیه‌سازی شبکه‌های بزرگ</p>
+                            </div>
+                            
+                            <div class="equipment-item">
+                                <div class="equipment-icon">
+                                    <i class="fas fa-desktop"></i>
+                                </div>
+                                <h3 class="equipment-title">ایستگاه‌های کاری HP</h3>
+                                <p class="equipment-desc">کامپیوترهای قدرتمند با کارت گرافیک NVIDIA برای پردازش‌های گرافیکی</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="equipment-content" id="electronics">
+                        <div class="equipment-list">
+                            <div class="equipment-item">
+                                <div class="equipment-icon">
+                                    <i class="fas fa-wave-square"></i>
+                                </div>
+                                <h3 class="equipment-title">اسیلوسکوپ دیجیتال</h3>
+                                <p class="equipment-desc">اسیلوسکوپ‌های پیشرفته با قابلیت ذخیره‌سازی waveform و تحلیل سیگنال</p>
+                            </div>
+                            
+                            <div class="equipment-item">
+                                <div class="equipment-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <h3 class="equipment-title">منبع تغذیه DC</h3>
+                                <p class="equipment-desc">منابع تغذیه دقیق با قابلیت تنظیم ولتاژ و جریان برای آزمایش‌های الکترونیکی</p>
+                            </div>
+                            
+                            <div class="equipment-item">
+                                <div class="equipment-icon">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                </div>
+                                <h3 class="equipment-title">مولتی‌متر دیجیتال</h3>
+                                <p class="equipment-desc">مولتی‌مترهای دقیق با قابلیت اندازه‌گیری ولتاژ، جریان، مقاومت و ظرفیت خازن</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="equipment-content" id="robotics">
+                        <div class="equipment-list">
+                            <div class="equipment-item">
+                                <div class="equipment-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <h3 class="equipment-title">بازوهای رباتیک</h3>
+                                <p class="equipment-desc">بازوهای رباتیک ۶ محوره با دقت بالا برای انجام عملیات صنعتی و تحقیقاتی</p>
+                            </div>
+                            
+                            <div class="equipment-item">
+                                <div class="equipment-icon">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <h3 class="equipment-title">بردهای Arduino و Raspberry Pi</h3>
+                                <p class="equipment-desc">بردهای توسعه برای پروژه‌های الکترونیکی و رباتیکی با سنسورها و ماژول‌های متنوع</p>
+                            </div>
+                            
+                            <div class="equipment-item">
+                                <div class="equipment-icon">
+                                    <i class="fas fa-print"></i>
+                                </div>
+                                <h3 class="equipment-title">پرینتر سه بعدی</h3>
+                                <p class="equipment-desc">پرینترهای سه بعدی با دقت بالا برای چاپ قطعات مکانیکی و رباتیکی</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <!-- بخش آمار و اطلاعات -->
+            <div class="stats-section">
+                <h2 class="section-title">آمار آزمایشگاه‌ها</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <div class="stat-number">nan</div>
+                        <div class="stat-label">آزمایشگاه فعال</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-number">nan</div>
+                        <div class="stat-label">رزرو هفتگی</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number">nan</div>
+                        <div class="stat-label">دانشجو کاربر</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-number">nan</div>
+                        <div class="stat-label">رضایت کاربران</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <h3 class="footer-title">درباره سیستم</h3>
+                <p>سیستم مدیریت یکپارچه نیروهای مسلح با آخرین فناوری‌های روز دنیا طراحی شده است تا امکان مدیریت هوشمند و هماهنگ تمامی بخش‌ها را فراهم آورد.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon"><img src="img/03.png" style="color: #eee; width: 33px;"></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col footer-links">
+                <h3 class="footer-title">لینک‌های سریع</h3>
+                <ul>
+                    <li><a href="news.html"><i class="fas fa-chevron-left"></i> اخبار و اطلاعیه‌ها</a></li>
+                    <li><a href="login.html"><i class="fas fa-chevron-left"></i> پورتال مدیریتی</a></li>
+                    <li><a href="upload.html"><i class="fas fa-chevron-left"></i> ارسال عکس</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col footer-contact">
+                <h3 class="footer-title">تماس با ما</h3>
+                <p><i class="fas fa-phone-alt"></i> تلفن: ۱۲۳۴۵-۰۲۱</p>
+                <p><i class="fas fa-envelope"></i> ایمیل: namalom@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> آدرس :</p>
+                <p><i class="fas fa-clock"></i> ساعت کاری: ۷:۳۰ تا ۱۵:۳۰</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p style="font-family: parastoo;">© 1404 - کلیه حقوق این سایت متعلق به مرکز علمی کاربردی شهدای مهندسی نزاجا - بروجرد میباشد</p>
+    <a href="#" class="footer-button">
+        <div class="footer-text">
+            <span>طراحی و توسعه توسط:</span>
+            <span class="developer-name">HAMED YEGANEH NIKO</span>
+        </div>
+        <i class="fas fa-code"></i>
+    </a>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+        <div class="floating-support">
+    <div class="support-btn">
+        <i class="fas fa-headset"></i>
+    </div>
+    
+    <div class="support-container">
+        <div class="support-header">
+            <h3>LONEZAJA</h3>
+            <p> از طرق کیک روی اپ پیام رسان پشتیبانی ما می توانید ارتباط بگیرید با ما ! </p>
+        </div>
+        
+        <div class="support-body">
+            <div class="messengers">
+                <a href="https://ble.ir/your-channel" target="_blank" class="messenger-btn">
+                    <img src="img/bale-color.png" style="width: 50px;" >
+                    <span>بله</span>
+                </a>
+                
+                <a href="https://eitaa.com/your-channel" target="_blank" class="messenger-btn">
+                    <img src="img/eitaa-icon-colorful.png" style="width: 50px;" >
+                    <span>ایتا</span>
+                </a>
+
+            </div>
+            
+            <div class="support-slider">
+                <div class="slider-track">
+                   
+                    <div class="slider-item">
+                        <a href="https://eitaa.com/your-channel" target="_blank">
+                            <img src="img/eitaa-icon-colorful.png" style="width: 50px;" >
+                            <span>ایتا</span>
+                        </a>
+                    </div>
+                
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+<style>
+    /* استایل پشتیبانی شناور */
+.floating-support {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 9999;
+}
+
+.support-btn {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(26, 58, 111, 0.5);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.support-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(26, 58, 111, 0.7);
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(58, 110, 165, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(58, 110, 165, 0);
+    }
+}
+
+.support-container {
+    position: absolute;
+    bottom: 90px;
+    left: 0;
+    width: 300px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    display: none;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.support-container.active {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.support-header {
+    background: linear-gradient(135deg, var(--primary-dark), #122A5E);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.support-header h3 {
+    font-family: 'Parastoo';
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.support-header p {
+    font-family: 'B Nazanin';
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.support-body {
+    padding: 20px;
+}
+
+.messengers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.messenger-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    font-family: 'B Nazanin';
+    text-align: center;
+}
+
+.messenger-btn:hover {
+    background: var(--secondary-blue);
+    color: white;
+    transform: translateY(-5px);
+}
+
+.messenger-btn i {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.messenger-btn span {
+    font-size: 0.85rem;
+}
+
+.support-slider {
+    background: var(--light-accent);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 15px;
+    padding: 5px 0;
+}
+
+.slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slider-item {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+    width: 80px;
+    text-align: center;
+}
+
+.slider-item a {
+    display: block;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.slider-item a:hover {
+    transform: scale(1.1);
+}
+
+.slider-item i {
+    font-size: 30px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.slider-item span {
+    font-family: 'B Nazanin';
+    font-size: 0.75rem;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .floating-support {
+        bottom: 20px;
+        left: 20px;
+    }
+    
+    .support-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+    
+    .support-container {
+        width: 280px;
+        left: -100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-support {
+        bottom: 15px;
+        left: 15px;
+    }
+    
+    .support-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 18px;
+    }
+    
+    .support-container {
+        width: 260px;
+        left: -110px;
+    }
+    
+    .messengers {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<script>
+    
+document.addEventListener('DOMContentLoaded', function() {
+    const supportBtn = document.querySelector('.support-btn');
+    const supportContainer = document.querySelector('.support-container');
+    
+    supportBtn.addEventListener('click', function() {
+        supportContainer.classList.toggle('active');
+    });
+    
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.floating-support')) {
+            supportContainer.classList.remove('active');
+        }
+    });
+    
+    const sliderTrack = document.querySelector('.slider-track');
+    let slideIndex = 0;
+    
+    function autoSlide() {
+        if (sliderTrack) {
+            slideIndex = (slideIndex + 1) % 5;
+            sliderTrack.scrollTo({
+                left: slideIndex * 95,
+                behavior: 'smooth'
+            });
+        }
+    }
+    
+    setInterval(autoSlide, 3000);
+});
+</script>
+<script>
+            
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navList = document.querySelector('.nav-list');
+            
+            hamburger.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navList.classList.toggle('active');
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 992) {
+                        hamburger.classList.remove('active');
+                    }
+                });
+            });
+        });
+</script>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.equipment-tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('.equipment-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            const searchInput = document.querySelector('.search-box input');
+            const filterSelects = document.querySelectorAll('.filter-select');
+            const labCards = document.querySelectorAll('.lab-card');
+            
+            function filterLabs() {
+                const searchText = searchInput.value.toLowerCase();
+                const departmentValue = filterSelects[0].value;
+                const statusValue = filterSelects[1].value;
+                const sortValue = filterSelects[2].value;
+                
+                labCards.forEach(card => {
+                    const title = card.querySelector('.lab-title').textContent.toLowerCase();
+                    const code = card.querySelector('.lab-code').textContent.toLowerCase();
+                    const category = card.querySelector('.lab-category').textContent;
+                    const status = card.querySelector('.lab-status').textContent;
+                    
+                    const matchesSearch = title.includes(searchText) || code.includes(searchText);
+                    const matchesDepartment = departmentValue === 'همه دپارتمان‌ها' || category === departmentValue;
+                    const matchesStatus = statusValue === 'همه وضعیت‌ها' || 
+                                        (statusValue === 'دسترس‌پذیر' && status === 'دسترس‌پذیر') ||
+                                        (statusValue === 'رزرو شده' && status === 'رزرو شده') ||
+                                        (statusValue === 'در حال تعمیر' && status === 'در حال تعمیر');
+                    
+                    if (matchesSearch && matchesDepartment && matchesStatus) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            searchInput.addEventListener('input', filterLabs);
+            filterSelects.forEach(select => {
+                select.addEventListener('change', filterLabs);
+            });
+            
+            const bookingSteps = document.querySelectorAll('.booking-step');
+            
+            bookingSteps.forEach(step => {
+                step.addEventListener('click', function() {
+                    bookingSteps.forEach(s => s.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
